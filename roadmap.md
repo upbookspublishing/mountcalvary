@@ -1,6 +1,6 @@
-- [x] Recreate the homepage in the attached navy-and-gold editorial campaign direction.
-- [x] Add a dedicated welcome video section directly below the hero.
-- [x] Build the leadership, fundraising, partnership, scripture, and closing campaign sections.
-- [x] Verify desktop and mobile rendering and resolve any errors.
-- [x] Replace the prepared logo and pastoral portrait positions with the official files.
-- [x] Replace the hero background with the supplied Mount Calvary building photograph.
+- [x] Build bilingual year-end campaign with official imagery and dual-currency values.
+- [x] Test currency math, deadline, donation controls and mobile layout.
+- [x] Add official PIX and Zelle copy controls and partnerships WhatsApp.
+- [ ] Configure card, wallets, ACH and recurring payment destinations (blocked: verified payment links).
+- [ ] Add verified testimonials, social metrics and fiscal claims (blocked: confirmation).
+- [ ] Set building social-preview image (blocked: approved public HTTPS image URL).

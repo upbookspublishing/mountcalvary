@@ -1,27 +1,7 @@
-import Header from "@/components/Header";
-import Hero from "@/components/Hero";
-import WelcomeVideo from "@/components/WelcomeVideo";
-import MinistryStory from "@/components/MinistryStory";
-import Campaign from "@/components/Campaign";
-import Partnership from "@/components/Partnership";
-import ScriptureCTA from "@/components/ScriptureCTA";
-import Footer from "@/components/Footer";
+import YearEndCampaign from "@/components/year-end/YearEndCampaign";
 
 const Index = () => {
-  return (
-    <div className="min-h-screen bg-background">
-      <Header />
-      <main>
-        <Hero />
-        <WelcomeVideo />
-        <MinistryStory />
-        <Campaign />
-        <Partnership />
-        <ScriptureCTA />
-      </main>
-      <Footer />
-    </div>
-  );
+  return <YearEndCampaign />;
 };
 
 export default Index;

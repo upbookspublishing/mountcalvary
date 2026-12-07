@@ -1,0 +1,31 @@
+export type Currency = 'USD' | 'BRL';
+export const campaign = {
+  baseCurrency: 'USD' as Currency,
+  totalBuildingGoal: 4000000,
+  alreadyPaidAmount: 2800000,
+  yearEndSprintGoal: 100000,
+  sprintRaisedAmount: null as number | null,
+  fallbackUsdToBrlRate: 5.69,
+  deadline: '2026-12-31T23:59:59-03:00',
+  email: 'mountcalvaryintl@gmail.com',
+  paymentLinks: { monthly: '', once: '', company: '', whatsapp: 'https://wa.me/5511942274901' },
+  pixKey: 'parceirosmontecalvario@gmail.com',
+  zelleAddress: 'eneasfrancisco@hotmail.com',
+};
+export function convertAmount(amount: number, from: Currency, to: Currency, rate: number) {
+  if (from === to) return amount;
+  return from === 'USD' ? amount * rate : amount / rate;
+}
+export function formatMoney(amount: number, currency: Currency) {
+  return new Intl.NumberFormat(currency === 'BRL' ? 'pt-BR' : 'en-US', { style: 'currency', currency, maximumFractionDigits: 0 }).format(amount);
+}
+export function progressPercent(paid: number, goal: number) {
+  return goal > 0 ? Math.min(100, Math.max(0, paid / goal * 100)) : 0;
+}
+export function daysRemaining(now: Date) {
+  return Math.max(0, Math.ceil((new Date(campaign.deadline).getTime() - now.getTime()) / 86400000));
+}
+export function validRate(value: unknown) {
+  const rate = Number(value);
+  return Number.isFinite(rate) && rate > 0 ? rate : campaign.fallbackUsdToBrlRate;
+}
