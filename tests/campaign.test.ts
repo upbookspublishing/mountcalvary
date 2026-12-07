@@ -1,10 +1,14 @@
 import { describe, test } from 'node:test';
 import assert from 'node:assert/strict';
-import { campaign, convertAmount, daysRemaining, progressPercent, validRate } from '../src/config/campaign';
+import { campaign, convertAmount, daysRemaining, progressPercent, validRate, currencyForLanguage } from '../src/config/campaign';
 describe('campaign amounts', () => {
   test('building goal is four million USD', () => { assert.equal(campaign.baseCurrency, 'USD'); assert.equal(campaign.totalBuildingGoal, 4000000); });
   test('already paid is 2.8 million, or 70 percent', () => { assert.equal(campaign.alreadyPaidAmount, 2800000); assert.equal(progressPercent(campaign.alreadyPaidAmount, campaign.totalBuildingGoal), 70); });
-  test('year end goal is 100k', () => assert.equal(campaign.yearEndSprintGoal, 100000));
+  test('2026 annual goal is BRL 96000', () => { assert.equal(campaign.yearEndSprintGoal, 96000); assert.equal(campaign.yearEndCurrency, 'BRL'); });
+  test('English converts the same BRL goal to USD', () => assert.ok(Math.abs(convertAmount(campaign.yearEndSprintGoal, campaign.yearEndCurrency, 'USD', 5.69) - 16871.704745) < 0.001));
+  test('Portuguese highlights BRL', () => assert.equal(currencyForLanguage('PT'), 'BRL'));
+  test('English highlights USD', () => assert.equal(currencyForLanguage('EN'), 'USD'));
+  test('Facebook destination is official', () => assert.equal(campaign.socials.facebook, 'https://www.facebook.com/cogicmontecalvario/'));
   test('fallback rate converts 100k USD to 569k BRL', () => assert.equal(convertAmount(100000, 'USD', 'BRL', 5.69), 569000));
   test('BRL base reverses conversion', () => assert.ok(Math.abs(convertAmount(569000, 'BRL', 'USD', 5.69) - 100000) < 0.01));
   test('unavailable and invalid rates use 5.69', () => { for (const value of [undefined, NaN, 0, -5, 'bad']) assert.equal(validRate(value), 5.69); });

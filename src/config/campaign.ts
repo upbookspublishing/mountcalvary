@@ -3,7 +3,10 @@ export const campaign = {
   baseCurrency: 'USD' as Currency,
   totalBuildingGoal: 4000000,
   alreadyPaidAmount: 2800000,
-  yearEndSprintGoal: 100000,
+  yearEndSprintGoal: 96000,
+  yearEndCurrency: 'BRL' as Currency,
+  videos: { PT: '', EN: '' },
+  socials: { facebook: 'https://www.facebook.com/cogicmontecalvario/', instagram: '' },
   sprintRaisedAmount: null as number | null,
   fallbackUsdToBrlRate: 5.69,
   deadline: '2026-12-31T23:59:59-03:00',
@@ -28,4 +31,8 @@ export function daysRemaining(now: Date) {
 export function validRate(value: unknown) {
   const rate = Number(value);
   return Number.isFinite(rate) && rate > 0 ? rate : campaign.fallbackUsdToBrlRate;
+}
+
+export function currencyForLanguage(language: 'PT' | 'EN'): Currency {
+  return language === 'PT' ? 'BRL' : 'USD';
 }

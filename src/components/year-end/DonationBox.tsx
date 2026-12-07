@@ -1,16 +1,17 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ArrowRight, Heart, LockKeyhole, Mail, Building2, CreditCard, Copy, MessageCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
-import { campaign, Currency, convertAmount, formatMoney } from '@/config/campaign';
+import { campaign, Currency, currencyForLanguage, convertAmount, formatMoney } from '@/config/campaign';
 import { Language } from './Money';
 import qr from '@/assets/paypal-donation-qr.jpeg';
 export default function DonationBox({ lang, rate }: { lang: Language; rate: number }) {
   const t = (pt: string, en: string) => lang === 'PT' ? pt : en;
-  const [currency, setCurrency] = useState<Currency>('USD');
+  const [currency, setCurrency] = useState<Currency>(currencyForLanguage(lang));
   const [mode, setMode] = useState('monthly');
   const [amount, setAmount] = useState('100');
   const [custom, setCustom] = useState(false);
+  useEffect(() => { setCurrency(currencyForLanguage(lang)); setAmount(lang === 'PT' ? '250' : '100'); setCustom(false); }, [lang]);
   const [company, setCompany] = useState(false);
   const [copied, setCopied] = useState('');
   const copy = async (value: string) => {
