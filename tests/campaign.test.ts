@@ -9,6 +9,7 @@ describe('campaign amounts', () => {
   test('Portuguese highlights BRL', () => assert.equal(currencyForLanguage('PT'), 'BRL'));
   test('English highlights USD', () => assert.equal(currencyForLanguage('EN'), 'USD'));
   test('Facebook destination is official', () => assert.equal(campaign.socials.facebook, 'https://www.facebook.com/cogicmontecalvario/'));
+  test('Instagram destination is official', () => assert.equal(campaign.socials.instagram, 'https://www.instagram.com/cogicmontecalvario/'));
   test('fallback rate converts 100k USD to 569k BRL', () => assert.equal(convertAmount(100000, 'USD', 'BRL', 5.69), 569000));
   test('BRL base reverses conversion', () => assert.ok(Math.abs(convertAmount(569000, 'BRL', 'USD', 5.69) - 100000) < 0.01));
   test('unavailable and invalid rates use 5.69', () => { for (const value of [undefined, NaN, 0, -5, 'bad']) assert.equal(validRate(value), 5.69); });
@@ -17,4 +18,5 @@ describe('campaign amounts', () => {
   test('official PIX destination', () => assert.equal(campaign.pixKey, 'parceirosmontecalvario@gmail.com'));
   test('official Zelle destination', () => assert.equal(campaign.zelleAddress, 'eneasfrancisco@hotmail.com'));
   test('official WhatsApp uses Brazil country code', () => assert.equal(campaign.paymentLinks.whatsapp, 'https://wa.me/5511942274901'));
+  test('both languages use the approved video for now', () => { assert.equal(campaign.videos.PT, 'https://www.youtube.com/embed/HsdcqlBABCU'); assert.equal(campaign.videos.EN, 'https://www.youtube.com/embed/HsdcqlBABCU'); });
 });
