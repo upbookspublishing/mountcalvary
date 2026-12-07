@@ -1,9 +1,10 @@
 export type Currency = 'USD' | 'BRL';
 export const campaign = {
-  baseCurrency: 'USD' as Currency,
+  baseCurrency: 'BRL' as Currency,
   totalBuildingGoal: 4000000,
-  alreadyPaidAmount: 2800000,
-  yearEndSprintGoal: 96000,
+  alreadyPaidAmount: 690000,
+  yearEndSprintGoal: 200000,
+  crucialYearEndGoal: 180000,
   yearEndCurrency: 'BRL' as Currency,
   videos: { PT: 'https://www.youtube.com/embed/HsdcqlBABCU', EN: 'https://www.youtube.com/embed/HsdcqlBABCU' },
   socials: { facebook: 'https://www.facebook.com/cogicmontecalvario/', instagram: 'https://www.instagram.com/cogicmontecalvario/' },
@@ -19,8 +20,8 @@ export function convertAmount(amount: number, from: Currency, to: Currency, rate
   if (from === to) return amount;
   return from === 'USD' ? amount * rate : amount / rate;
 }
-export function formatMoney(amount: number, currency: Currency) {
-  return new Intl.NumberFormat(currency === 'BRL' ? 'pt-BR' : 'en-US', { style: 'currency', currency, maximumFractionDigits: 0 }).format(amount);
+export function formatMoney(amount: number, currency: Currency, fractionDigits = 0) {
+  return new Intl.NumberFormat(currency === 'BRL' ? 'pt-BR' : 'en-US', { style: 'currency', currency, minimumFractionDigits: fractionDigits, maximumFractionDigits: fractionDigits }).format(amount);
 }
 export function progressPercent(paid: number, goal: number) {
   return goal > 0 ? Math.min(100, Math.max(0, paid / goal * 100)) : 0;

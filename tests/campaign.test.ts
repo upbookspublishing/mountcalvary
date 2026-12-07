@@ -2,10 +2,19 @@ import { describe, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { campaign, convertAmount, daysRemaining, progressPercent, validRate, currencyForLanguage } from '../src/config/campaign';
 describe('campaign amounts', () => {
-  test('building goal is four million USD', () => { assert.equal(campaign.baseCurrency, 'USD'); assert.equal(campaign.totalBuildingGoal, 4000000); });
-  test('already paid is 2.8 million, or 70 percent', () => { assert.equal(campaign.alreadyPaidAmount, 2800000); assert.equal(progressPercent(campaign.alreadyPaidAmount, campaign.totalBuildingGoal), 70); });
-  test('2026 annual goal is BRL 96000', () => { assert.equal(campaign.yearEndSprintGoal, 96000); assert.equal(campaign.yearEndCurrency, 'BRL'); });
-  test('English converts the same BRL goal to USD', () => assert.ok(Math.abs(convertAmount(campaign.yearEndSprintGoal, campaign.yearEndCurrency, 'USD', 5.69) - 16871.704745) < 0.001));
+  test('final building price is BRL 4000000', () => { assert.equal(campaign.baseCurrency, 'BRL'); assert.equal(campaign.totalBuildingGoal, 4000000); });
+  test('already paid is BRL 690000', () => { assert.equal(campaign.baseCurrency, 'BRL'); assert.equal(campaign.alreadyPaidAmount, 690000); });
+  test('building progress is calculated as 17.25 percent', () => assert.equal(progressPercent(campaign.alreadyPaidAmount, campaign.totalBuildingGoal), 17.25));
+  test('December 31 2026 goal is BRL 200000', () => { assert.equal(campaign.yearEndSprintGoal, 200000); assert.equal(campaign.yearEndCurrency, 'BRL'); });
+  test('crucial 2026 goal is separately BRL 180000', () => { assert.equal(campaign.crucialYearEndGoal, 180000); assert.equal(campaign.yearEndCurrency, 'BRL'); });
+  test('English converts all four amounts from BRL to USD', () => {
+    for (const [amount, source, expected] of [
+      [campaign.totalBuildingGoal, campaign.baseCurrency, 4000000 / 5.69],
+      [campaign.alreadyPaidAmount, campaign.baseCurrency, 690000 / 5.69],
+      [campaign.yearEndSprintGoal, campaign.yearEndCurrency, 200000 / 5.69],
+      [campaign.crucialYearEndGoal, campaign.yearEndCurrency, 180000 / 5.69],
+    ] as const) assert.ok(Math.abs(convertAmount(amount, source, 'USD', 5.69) - expected) < 0.001);
+  });
   test('Portuguese highlights BRL', () => assert.equal(currencyForLanguage('PT'), 'BRL'));
   test('English highlights USD', () => assert.equal(currencyForLanguage('EN'), 'USD'));
   test('Facebook destination is official', () => assert.equal(campaign.socials.facebook, 'https://www.facebook.com/cogicmontecalvario/'));

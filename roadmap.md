@@ -4,7 +4,7 @@
 - [ ] Configure card, wallets, ACH and recurring payment destinations (blocked: verified payment links).
 - [ ] Add verified testimonials, social metrics and fiscal claims (blocked: confirmation).
 - [ ] Set building social-preview image (blocked: approved public HTTPS image URL).
-- [x] Update 2026 goal to BRL 96,000 and language-specific highlighted currency.
+- [x] Update December 2026 goal to BRL 200,000, crucial goal to BRL 180,000, building price to BRL 4,000,000 and paid amount to BRL 690,000 with calculated progress and language-specific currency.
 - [x] Add floating official WhatsApp and Facebook link.
 - [x] Use approved video in both PT and EN versions (same video for now).
 - [x] Add official Instagram link.
