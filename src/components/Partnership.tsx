@@ -3,6 +3,7 @@ import { ArrowRight, Check, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 import paypalQr from "@/assets/paypal-donation-qr.jpeg";
+import { submitContact } from "@/lib/contactSubmission";
 
 const benefits = [
   "Help establish a permanent home for worship.",
@@ -22,11 +23,6 @@ const DONATION_EMAIL = "mountcalvaryintl@gmail.com";
 const fieldClass =
   "mt-2 w-full border border-input bg-card px-4 py-3 font-normal outline-none transition focus:border-primary focus:ring-1 focus:ring-primary";
 
-const encode = (data: Record<string, string>) =>
-  Object.keys(data)
-    .map((key) => `${encodeURIComponent(key)}=${encodeURIComponent(data[key])}`)
-    .join("&");
-
 const Partnership = () => {
   const { toast } = useToast();
   const [submitting, setSubmitting] = useState(false);
@@ -35,20 +31,9 @@ const Partnership = () => {
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const form = event.currentTarget;
-    const formData = new FormData(form);
-    const payload: Record<string, string> = { "form-name": "founding-partners" };
-    formData.forEach((value, key) => {
-      payload[key] = String(value);
-    });
-
     setSubmitting(true);
     try {
-      const response = await fetch("/__forms.html", {
-        method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: encode(payload),
-      });
-      if (!response.ok) throw new Error(`Request failed with status ${response.status}`);
+      await submitContact(form, window.location.hostname);
       setSubmitted(true);
       form.reset();
       toast({

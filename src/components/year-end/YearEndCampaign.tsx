@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowRight, BadgeCheck, Building2, Clock3, HeartHandshake, Sprout, Utensils, ShieldCheck, Globe2, MessageCircle, Facebook, Instagram } from 'lucide-react';
+import { ArrowRight, BadgeCheck, Building2, Clock3, HeartHandshake, Sprout, Utensils, ShieldCheck, Globe2, Facebook, Instagram } from 'lucide-react';
+import WhatsAppIcon from '@/components/WhatsAppIcon';
 import { Button } from '@/components/ui/button';
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from '@/components/ui/accordion';
 import { campaign, Currency, daysRemaining, progressPercent, currencyForLanguage, convertAmount, formatMoney } from '@/config/campaign';
@@ -73,6 +74,6 @@ export default function YearEndCampaign() {
     </main>
     <footer className="border-t border-border bg-card px-5 py-8"><div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4"><div className="flex items-center gap-3"><img src={logo} alt="Mount Calvary COGIC" className="h-10 w-10"/><p className="text-sm">Mount Calvary COGIC<span className="block text-xs text-muted-foreground">São Paulo, Brazil • © 2026</span></p></div><a href={`mailto:${campaign.email}`} className="break-all text-sm text-muted-foreground underline">{campaign.email}</a><div className="flex items-center gap-2"><Button asChild variant="ghost" size="icon"><a href={campaign.socials.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook"><Facebook/></a></Button>{campaign.socials.instagram && <Button asChild variant="ghost" size="icon"><a href={campaign.socials.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><Instagram/></a></Button>}</div></div></footer>
     {!donationVisible && <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card p-3 shadow-lg md:hidden"><div className="mx-auto flex max-w-lg items-center justify-between gap-3"><div className="min-w-0"><p className="text-[10px] text-muted-foreground">{t('Meta 31/12/2026', 'December 31, 2026 goal')}</p><Money amount={campaign.yearEndSprintGoal} baseCurrency={campaign.yearEndCurrency} currency={currency} rate={rate} compact/></div><Button asChild className="h-12 shrink-0 px-4"><a href="#donation">{t('Doar agora', 'Give now')}<ArrowRight/></a></Button></div></div>}
-    <Button asChild size="icon" className={`fixed right-4 z-50 h-14 w-14 rounded-full shadow-xl ${donationVisible ? 'bottom-5' : 'bottom-32 md:bottom-5'}`}><a href={campaign.paymentLinks.whatsapp} target="_blank" rel="noopener noreferrer" aria-label={t('Falar pelo WhatsApp', 'Chat on WhatsApp')} title="WhatsApp"><MessageCircle className="!h-7 !w-7"/></a></Button>
+    <Button asChild variant="whatsapp" size="icon" className={`fixed right-4 z-50 h-14 w-14 rounded-full shadow-xl ${donationVisible ? 'bottom-5' : 'bottom-32 md:bottom-5'}`}><a href={campaign.paymentLinks.whatsapp} target="_blank" rel="noopener noreferrer" aria-label={t('Falar pelo WhatsApp', 'Chat on WhatsApp')} title="WhatsApp"><WhatsAppIcon className="!h-7 !w-7"/></a></Button>
   </div>;
 }

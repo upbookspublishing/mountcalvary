@@ -8,3 +8,6 @@
 - [x] Add floating official WhatsApp and Facebook link.
 - [x] Use approved video in both PT and EN versions (same video for now).
 - [x] Add official Instagram link.
+
+- [ ] Confirm the contact destination and verify a real submission reaches the owner (blocked: choice between existing Netlify and Lovable Cloud).
+- [x] Adjust contact forms independently of donation amounts and use the official green WhatsApp button.

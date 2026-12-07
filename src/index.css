@@ -6,6 +6,9 @@
 
 @layer base {
   :root {
+    --whatsapp: #25D366;
+    --whatsapp-foreground: 0 0% 100%;
+    --whatsapp-hover: 142 70% 36%;
     --background: 40 36% 95%;
     --foreground: 219 78% 13%;
 
@@ -210,6 +213,8 @@
   --input: 215 19% 34%;
 }
 .campaign-kicker { font-size: .75rem; font-weight: 600; color: hsl(var(--campaign-highlight)); }
+.whatsapp-button { background: var(--whatsapp); color: hsl(var(--whatsapp-foreground)); }
+.whatsapp-button:hover { background: hsl(var(--whatsapp-hover)); }
 .bg-secondary .campaign-kicker { color: hsl(var(--primary)); }
 .campaign-photo-overlay { background: linear-gradient(90deg, hsl(var(--secondary) / .96), hsl(var(--secondary) / .8) 40%, hsl(var(--secondary) / .2)), linear-gradient(0deg, hsl(var(--secondary) / .6), transparent); }
 .campaign-input { display: block; margin-top: .5rem; width: 100%; min-width: 0; border: 1px solid hsl(var(--input)); border-radius: .25rem; background: hsl(var(--background)); color: hsl(var(--foreground)); padding: .65rem .75rem; }

@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
-import { ArrowRight, Heart, LockKeyhole, Mail, Building2, CreditCard, Copy, MessageCircle } from 'lucide-react';
+import { ArrowRight, Heart, LockKeyhole, Mail, Building2, CreditCard, Copy } from 'lucide-react';
+import WhatsAppIcon from '@/components/WhatsAppIcon';
+import { submitContact } from '@/lib/contactSubmission';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
 import { campaign, Currency, currencyForLanguage, convertAmount, formatMoney } from '@/config/campaign';
@@ -18,21 +20,15 @@ export default function DonationBox({ lang, rate }: { lang: Language; rate: numb
     try { await navigator.clipboard.writeText(value); setCopied(value); } catch { setCopied('error'); }
   };
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
+  const [interest, setInterest] = useState('I want more information');
   const amounts = currency === 'USD' ? [50, 100, 250, 500] : [100, 250, 500, 1000];
   const paymentLink = mode === 'monthly' ? campaign.paymentLinks.monthly : mode === 'once' ? campaign.paymentLinks.once : campaign.paymentLinks.company;
   const submit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (!window.location.hostname.endsWith('.netlify.app')) { setStatus('error'); return; }
     const form = event.currentTarget;
-    const data = new FormData(form);
-    const params = new URLSearchParams();
-    data.forEach((value, key) => params.set(key, String(value)));
-    params.set('message', `${data.get('message') || ''}\n${mode}: ${currency} ${amount}; ${data.get('company') || ''}; ${data.get('taxId') || ''}`);
-    params.delete('company'); params.delete('taxId');
     setStatus('sending');
     try {
-      const response = await fetch('/__forms.html', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: params.toString() });
-      if (!response.ok) throw new Error('Submission refused');
+      await submitContact(form, window.location.hostname);
       setStatus('sent'); form.reset();
     } catch { setStatus('error'); }
   };
@@ -64,17 +60,18 @@ export default function DonationBox({ lang, rate }: { lang: Language; rate: numb
         <p className="mt-3 text-xs leading-5 text-muted-foreground">{t('Confirme o nome do destinatário no aplicativo antes de concluir. Este site não confirma transferências.', 'Verify the recipient in your payment app before completing. This website does not confirm transfers.')}</p>
       </div>
       {paymentLink ? <Button asChild className="mt-6 w-full"><a href={paymentLink} target="_blank" rel="noopener noreferrer"><CreditCard/>{t('Doar agora', 'Donate now')}</a></Button> : <p className="mt-5 text-sm leading-6 text-muted-foreground">{t('Para parceria mensal ou outros meios de pagamento, envie seus dados abaixo. O QR Code oficial do PayPal também está disponível.', 'For monthly partnership or other payment methods, send your details below. The official PayPal QR code is also available.')}</p>}
-      <form name="founding-partners" method="POST" data-netlify="true" netlify-honeypot="bot-field" onSubmit={submit} className="mt-6 border-t border-border pt-6">
-      <input type="hidden" name="form-name" value="founding-partners"/><input type="hidden" name="interest" value={mode === 'monthly' ? 'Monthly Partner' : mode === 'once' ? 'One-time Donation' : 'I want more information'}/><input name="bot-field" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true"/>
-      <h3 className="mb-4 text-lg">{t('Vamos caminhar juntos?', 'Let’s partner together.')}</h3>
+      <form id="founding-partners" name="founding-partners" method="POST" data-netlify="true" netlify-honeypot="bot-field" onSubmit={submit} onChange={() => setStatus('idle')} className="mt-6 scroll-mt-6 border-t border-border pt-6">
+      <input type="hidden" name="form-name" value="founding-partners"/><input name="bot-field" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true"/>
+      <h3 className="mb-4 text-lg">{t('Entre em contato', 'Get in touch')}</h3>
       <div className="grid gap-4 sm:grid-cols-2">{[{name:'fullName',pt:'Nome completo',en:'Full name',type:'text',auto:'name'}, {name:'email',pt:'E-mail',en:'Email',type:'email',auto:'email'}, {name:'phone',pt:'Telefone / WhatsApp',en:'Phone / WhatsApp',type:'tel',auto:'tel'}, {name:'country',pt:'País',en:'Country',type:'text',auto:'country-name'}].map(f => <label key={f.name} className="text-sm">{t(f.pt,f.en)} *<input name={f.name} type={f.type} required autoComplete={f.auto} className="campaign-input"/></label>)}</div>
       {company && <div className="mt-4 grid gap-4 sm:grid-cols-2"><label className="text-sm">{t('Razão social', 'Company name')} *<input name="company" required className="campaign-input"/></label><label className="text-sm">EIN / CNPJ *<input name="taxId" required className="campaign-input"/></label></div>}
+      <label className="mt-4 block text-sm">{t('Tenho interesse em', 'I am interested in')} *<select name="interest" required value={interest} onChange={e => setInterest(e.target.value)} className="campaign-input"><option value="I want more information">{t('Mais informações', 'More information')}</option><option value="Founding Partner">{t('Ser Parceiro Fundador', 'Becoming a Founding Partner')}</option><option value="Monthly Partner">{t('Parceria mensal', 'Monthly partnership')}</option><option value="One-time Donation">{t('Oferta única', 'One-time donation')}</option><option value="Business Partnership">{t('Parceria empresarial', 'Business partnership')}</option></select></label>
       <label className="mt-4 block text-sm">{t('Mensagem (opcional)', 'Message (optional)')}<textarea name="message" className="campaign-input min-h-20"/></label>
-      <Button type="submit" disabled={status === 'sending' || Number(amount) <= 0} className="mt-5 h-12 w-full whitespace-normal">{status === 'sending' ? t('Enviando…', 'Sending…') : t('Quero ser Parceiro Fundador', 'Become a Founding Partner')}<ArrowRight/></Button>
+      <Button type="submit" disabled={status === 'sending'} className="mt-5 h-12 w-full whitespace-normal">{status === 'sending' ? t('Enviando…', 'Sending…') : t('Enviar contato', 'Send contact details')}<ArrowRight/></Button>
       {status === 'sent' && <p role="status" className="mt-4 text-sm">{t('Obrigado pelo interesse em ser Parceiro Fundador da Mount Calvary. Entraremos em contato em breve.', 'Thank you for your interest in becoming a Mount Calvary Founding Partner. We will contact you soon.')}</p>}
       {status === 'error' && <p role="alert" className="mt-4 text-sm text-destructive">{t('Não foi possível enviar. O formulário recebe contatos no site Netlify publicado; ou escreva para ', 'We could not submit. Contacts are accepted on the published Netlify website; or email ')}<a className="break-all underline" href={`mailto:${campaign.email}`}>{campaign.email}</a>.</p>}
       </form>
-      <Button asChild variant="link" className="mt-3 h-auto w-full whitespace-normal"><a href={campaign.paymentLinks.whatsapp || `mailto:${campaign.email}`} target="_blank" rel="noopener noreferrer">{campaign.paymentLinks.whatsapp ? <MessageCircle/> : <Mail/>}{t('Falar com a equipe de parcerias', 'Contact the partnerships team')}</a></Button>
+      <Button asChild variant={campaign.paymentLinks.whatsapp ? 'whatsapp' : 'link'} className="mt-3 h-auto w-full whitespace-normal"><a href={campaign.paymentLinks.whatsapp || `mailto:${campaign.email}`} target="_blank" rel="noopener noreferrer">{campaign.paymentLinks.whatsapp ? <WhatsAppIcon/> : <Mail/>}{t('Falar com a equipe de parcerias', 'Contact the partnerships team')}</a></Button>
       </div>
     </div>
   </section>;

@@ -5,3 +5,4 @@
 - Keep the year-end campaign isolated under `src/components/year-end`; preserve the earlier landing components for other campaigns.
 - Only offer payments through verified configured destinations; never simulate transactions or recurring enrollment.
 - Keep Netlify contact field names aligned with `public/__forms.html`, and reject preview submission attempts rather than treating static page responses as accepted contacts.
+- Route both campaign contact forms through the shared submission helper so validation and hosting safeguards remain consistent.
