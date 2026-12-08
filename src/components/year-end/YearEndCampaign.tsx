@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowRight, BadgeCheck, Building2, Clock3, HeartHandshake, Sprout, Utensils, ShieldCheck, Globe2, Facebook, Instagram } from 'lucide-react';
+import { ArrowRight, BadgeCheck, Building2, Clock3, ShieldCheck, Globe2, Facebook, Instagram } from 'lucide-react';
 import WhatsAppIcon from '@/components/WhatsAppIcon';
 import { Button } from '@/components/ui/button';
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from '@/components/ui/accordion';
@@ -10,6 +10,12 @@ import DonationBox from './DonationBox';
 import HeroCarousel from './HeroCarousel';
 import logo from '@/assets/logo.png';
 import leaders from '@/assets/leaders.png';
+import servicePhoto from '@/assets/community-service-clothing.jpg.asset.json';
+import evangelismPhoto from '@/assets/evangelism-outreach.jpg.asset.json';
+import gatheringPhoto from '@/assets/church-gathering-auditorium.jpg.asset.json';
+
+// An absolute Lovable asset origin also serves these images on Netlify.
+const photoUrl = (url: string) => new URL(url, 'https://mountcalvary.lovable.app').href;
 export default function YearEndCampaign() {
   const [lang, setLang] = useState<Language>('PT');
   const [currency, setCurrency] = useState<Currency>(currencyForLanguage(lang));
@@ -58,10 +64,10 @@ export default function YearEndCampaign() {
       </div>
     </section>
     <section className="bg-accent py-14 md:py-20"><div className="mx-auto max-w-6xl px-5"><p className="campaign-kicker">{t('MAIS QUE PAREDES', 'MORE THAN WALLS')}</p><h2 className="mt-3 max-w-2xl text-3xl leading-tight md:text-4xl">{t('Uma base de transformação para a nossa comunidade.', 'A foundation for transformation in our community.')}</h2><div className="mt-8 flex snap-x gap-4 overflow-x-auto pb-3 md:grid md:grid-cols-3">{[
-      {icon:Utensils,title:t('Segurança alimentar', 'Food security'),text:t('Generosidade que chega à mesa de famílias e fortalece o cuidado com o próximo.', 'Generosity that reaches families’ tables and strengthens care for our neighbors.')},
-      {icon:Sprout,title:t('Juventude e famílias', 'Youth and families'),text:t('Um lugar para crescer, encontrar propósito e construir vínculos para toda a vida.', 'A place to grow, find purpose and build lifelong connections.')},
-      {icon:HeartHandshake,title:t('Portas abertas', 'Open doors'),text:t('Acolhimento, oração e uma comunidade que caminha ao seu lado.', 'Welcome, prayer and a community that walks alongside you.')}
-    ].map((item, i) => <article key={i} className="min-w-[85%] snap-start rounded-lg border border-border bg-card p-6 md:min-w-0"><span className="text-xs text-primary">0{i+1}</span><item.icon className="mt-5 h-8 w-8 text-primary"/><h3 className="mt-5 text-xl">{item.title}</h3><p className="mt-3 text-sm leading-6 text-muted-foreground">{item.text}</p></article>)}</div></div></section>
+      {photo:servicePhoto,altPt:'Voluntários da Mount Calvary organizando doações de roupas e sacolas',altEn:'Mount Calvary volunteers organizing clothing and bag donations',title:t('Serviço comunitário', 'Community service'),text:t('Mãos que servem: ajuda prática que chega a famílias da nossa comunidade.', 'Hands that serve: practical help that reaches families in our community.')},
+      {photo:evangelismPhoto,altPt:'Mensageiro proclamando ao microfone durante uma ação de evangelismo',altEn:'Messenger proclaiming at a microphone during an evangelism outreach',title:t('Evangelismo', 'Evangelism'),text:t('A mensagem que alcança ruas, lares e nações.', 'The message that reaches streets, homes and nations.')},
+      {photo:gatheringPhoto,altPt:'Congregação reunida no auditório da Mount Calvary',altEn:'Congregation gathered in the Mount Calvary auditorium',title:t('Prestação de contas', 'Accountability'),text:t('Transparência sobre cada contribuição e sobre a aplicação dos recursos.', 'Transparency about every gift and how funds are applied.')}
+    ].map((item, i) => <article key={i} className="min-w-[85%] snap-start overflow-hidden rounded-lg border border-border bg-card md:min-w-0"><img src={photoUrl(item.photo.url)} alt={t(item.altPt, item.altEn)} loading="lazy" className="aspect-[4/3] w-full object-cover"/><div className="p-6"><span className="text-xs text-primary">0{i+1}</span><h3 className="mt-4 text-xl">{item.title}</h3><p className="mt-3 text-sm leading-6 text-muted-foreground">{item.text}</p></div></article>)}</div></div></section>
     <div ref={donationMarker}><DonationBox lang={lang} rate={rate}/></div>
     <section className="py-14 md:py-20"><div className="mx-auto max-w-6xl px-5"><p className="campaign-kicker">{t('UM LEGADO PARA GERAÇÕES', 'A LEGACY FOR GENERATIONS')}</p><h2 className="mt-3 text-3xl md:text-4xl">{t('Mais que doar. Pertencer.', 'More than giving. Belonging.')}</h2><div className="mt-8 grid gap-8 md:grid-cols-3">{[t('Uma casa permanente para adorar', 'A permanent home for worship'),t('Um compromisso com a transparência', 'A commitment to transparency'),t('Uma celebração da nossa caminhada', 'A celebration of our journey')].map((title,i) => <div key={title} className="border-t-2 border-primary pt-5"><p className="text-xs text-muted-foreground">0{i+1}</p><h3 className="mt-3 text-xl leading-8">{title}</h3></div>)}</div></div></section>
     <section className="bg-secondary py-14 text-secondary-foreground md:py-20"><div className="mx-auto grid max-w-6xl gap-8 px-5 md:grid-cols-2 md:items-center"><img src={leaders} alt="Bishop Eneas Francisco & Missionary Evangelist Vand Pires" loading="lazy" className="w-full rounded-lg object-contain"/><div><p className="campaign-kicker">{t('UMA CAMINHADA DE FÉ', 'A JOURNEY OF FAITH')}</p><h2 className="mt-4 text-3xl leading-tight">{t('Conheça a liderança e a visão.', 'Meet the leadership and vision.')}</h2><p className="mt-5 text-sm leading-7 opacity-80">Bishop Eneas Francisco &amp; Missionary Evangelist Vand Pires</p><p className="mt-5 leading-7 opacity-80">{t('Conheça a Mount Calvary e a missão que nos une em São Paulo, Brasil.', 'Meet Mount Calvary and the mission that unites us in São Paulo, Brazil.')}</p></div></div><div className="mx-auto mt-10 max-w-3xl px-5"><iframe key={lang} src={campaign.videos[lang] || 'https://www.youtube.com/embed/HsdcqlBABCU'} title={t('Mensagem da Mount Calvary', 'Mount Calvary welcome message')} loading="lazy" className="aspect-video w-full rounded-lg border border-secondary-foreground/20" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen/></div></section>
