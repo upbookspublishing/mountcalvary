@@ -1,7 +1,7 @@
 - [x] Build bilingual year-end campaign with official imagery and dual-currency values.
 - [x] Test currency math, deadline, donation controls and mobile layout.
 - [x] Add official PIX and Zelle copy controls and partnerships WhatsApp.
-- [ ] Configure card, wallets, ACH and recurring payment destinations (blocked: verified payment links).
+- [ ] Configure remaining card, wallets and ACH destinations (blocked: verified payment links).
 - [ ] Add verified testimonials, social metrics and fiscal claims (blocked: confirmation).
 - [ ] Set building social-preview image (blocked: approved public HTTPS image URL).
 - [x] Update December 2026 goal to BRL 200,000, crucial goal to BRL 180,000, building price to BRL 4,000,000 and paid amount to BRL 690,000 with calculated progress and language-specific currency.
@@ -13,3 +13,4 @@
 - [x] Adjust contact forms independently of donation amounts and use the official green WhatsApp button.
 - [x] Add the three supplied photos to the hero carousel alongside the building, with manual navigation and pause controls.
 - [ ] Add a short real background video to the carousel (blocked: video file not supplied).
+- [x] Add English-only official recurring link below PayPal and supplied devotional with US$40 recurring / above US$100 one-time conditions.

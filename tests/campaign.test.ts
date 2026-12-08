@@ -1,7 +1,11 @@
 import { describe, test } from 'node:test';
 import assert from 'node:assert/strict';
-import { campaign, convertAmount, daysRemaining, progressPercent, validRate, currencyForLanguage } from '../src/config/campaign';
+import { campaign, convertAmount, daysRemaining, progressPercent, validRate, currencyForLanguage, recurringLinkForLanguage } from '../src/config/campaign';
 describe('campaign amounts', () => {
+  test('English recurring destination is the approved Stripe link', () => assert.equal(recurringLinkForLanguage('EN'), 'https://buy.stripe.com/dRm4gzgKp2FR5dY4q7cIE0i'));
+  test('Portuguese must not offer the recurring destination', () => assert.equal(recurringLinkForLanguage('PT'), ''));
+  test('devotional recurring gift amount is USD 40', () => assert.equal(campaign.devotionalGift.recurringAmountUsd, 40));
+  test('devotional one-time gift must be above USD 100', () => assert.equal(campaign.devotionalGift.oneTimeAboveUsd, 100));
   test('final building price is BRL 4000000', () => { assert.equal(campaign.baseCurrency, 'BRL'); assert.equal(campaign.totalBuildingGoal, 4000000); });
   test('already paid is BRL 690000', () => { assert.equal(campaign.baseCurrency, 'BRL'); assert.equal(campaign.alreadyPaidAmount, 690000); });
   test('building progress is calculated as 17.25 percent', () => assert.equal(progressPercent(campaign.alreadyPaidAmount, campaign.totalBuildingGoal), 17.25));

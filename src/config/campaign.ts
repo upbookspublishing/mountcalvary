@@ -15,7 +15,12 @@ export const campaign = {
   paymentLinks: { monthly: '', once: '', company: '', whatsapp: 'https://wa.me/5511942274901' },
   pixKey: 'parceirosmontecalvario@gmail.com',
   zelleAddress: 'eneasfrancisco@hotmail.com',
+  recurringLinks: { PT: '', EN: 'https://buy.stripe.com/dRm4gzgKp2FR5dY4q7cIE0i' },
+  devotionalGift: { title: 'I Will Lift Mine Eyes', recurringAmountUsd: 40, oneTimeAboveUsd: 100 },
 };
+export function recurringLinkForLanguage(language: 'PT' | 'EN') {
+  return campaign.recurringLinks[language];
+}
 export function convertAmount(amount: number, from: Currency, to: Currency, rate: number) {
   if (from === to) return amount;
   return from === 'USD' ? amount * rate : amount / rate;

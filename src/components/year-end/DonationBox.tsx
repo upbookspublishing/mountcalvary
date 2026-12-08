@@ -4,9 +4,10 @@ import WhatsAppIcon from '@/components/WhatsAppIcon';
 import { submitContact } from '@/lib/contactSubmission';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
-import { campaign, Currency, currencyForLanguage, convertAmount, formatMoney } from '@/config/campaign';
+import { campaign, Currency, currencyForLanguage, convertAmount, formatMoney, recurringLinkForLanguage } from '@/config/campaign';
 import { Language } from './Money';
 import qr from '@/assets/paypal-donation-qr.jpeg';
+import devotional from '@/assets/i-will-lift-mine-eyes.png.asset.json';
 export default function DonationBox({ lang, rate }: { lang: Language; rate: number }) {
   const t = (pt: string, en: string) => lang === 'PT' ? pt : en;
   const [currency, setCurrency] = useState<Currency>(currencyForLanguage(lang));
@@ -23,6 +24,7 @@ export default function DonationBox({ lang, rate }: { lang: Language; rate: numb
   const [interest, setInterest] = useState('I want more information');
   const amounts = currency === 'USD' ? [50, 100, 250, 500] : [100, 250, 500, 1000];
   const paymentLink = mode === 'monthly' ? campaign.paymentLinks.monthly : mode === 'once' ? campaign.paymentLinks.once : campaign.paymentLinks.company;
+  const recurringLink = recurringLinkForLanguage(lang);
   const submit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const form = event.currentTarget;
@@ -38,6 +40,15 @@ export default function DonationBox({ lang, rate }: { lang: Language; rate: numb
       <div className="mt-8 flex gap-3 border-t border-border pt-6"><LockKeyhole className="shrink-0 text-primary"/><p className="text-sm leading-6 text-muted-foreground">{t('Doações pelo QR Code oficial do PayPal. Nenhum pagamento é processado neste formulário.', 'Donate using the official PayPal QR code. This form does not process a payment.')}</p></div>
       <img src={qr} alt={t('QR Code oficial do PayPal para doações', 'Official PayPal donation QR code')} className="mt-7 w-full max-w-[240px] rounded-lg" loading="lazy"/>
       <p className="mt-3 font-semibold">{t('Escaneie para doar com PayPal', 'Scan to donate with PayPal')}</p><p className="mt-2 break-all text-sm text-muted-foreground">{campaign.email}</p>
+      {recurringLink && <div className="mt-7 border-t border-border pt-6">
+        <Button asChild size="lg" className="h-auto min-h-12 w-full whitespace-normal py-3"><a href={recurringLink} target="_blank" rel="noopener noreferrer"><Heart className="shrink-0"/>Become a recurring partner<ArrowRight className="shrink-0"/></a></Button>
+        <div className="mt-8">
+          <p className="campaign-kicker">A gift for our partners</p>
+          <img src={new URL(devotional.url, 'https://mountcalvary.lovable.app').href} alt="I Will Lift Mine Eyes devotional by Eneas Francisco and Vand Pires" loading="lazy" className="mx-auto mt-5 aspect-[768/1100] w-full max-w-[280px] object-contain"/>
+          <h3 className="mt-5 text-2xl leading-tight">{campaign.devotionalGift.title}</h3>
+          <p className="mt-3 text-sm leading-6 text-muted-foreground">Recurring partners giving {formatMoney(campaign.devotionalGift.recurringAmountUsd, 'USD')} per month and donors making a one-time gift above {formatMoney(campaign.devotionalGift.oneTimeAboveUsd, 'USD')} will receive this devotional.</p>
+        </div>
+      </div>}
       </div>
       <div className="min-w-0 rounded-lg border border-border bg-card p-5 shadow-xl sm:p-8">
       <div className="mb-6 flex gap-2" aria-label={t('Moeda da contribuição', 'Donation currency')}>{(['BRL', 'USD'] as Currency[]).map(c => <Button key={c} variant={currency === c ? 'secondary' : 'outline'} aria-pressed={currency === c} className="flex-1 px-2" onClick={() => { setCurrency(c); setAmount(c === 'USD' ? '100' : '250'); }}>{c === 'BRL' ? '🇧🇷 Reais (R$)' : '🇺🇸 Dollar (US$)'}</Button>)}</div>
