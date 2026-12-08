@@ -4,7 +4,7 @@ import WhatsAppIcon from '@/components/WhatsAppIcon';
 import { submitContact } from '@/lib/contactSubmission';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
-import { campaign, Currency, currencyForLanguage, convertAmount, formatMoney, recurringLinkForLanguage } from '@/config/campaign';
+import { campaign, Currency, currencyForLanguage, convertAmount, donationAmounts, formatMoney, recurringLinkForLanguage, suggestedDonationAmount } from '@/config/campaign';
 import { Language } from './Money';
 import qr from '@/assets/paypal-donation-qr.jpeg';
 import devotional from '@/assets/i-will-lift-mine-eyes.png.asset.json';
@@ -14,7 +14,7 @@ export default function DonationBox({ lang, rate }: { lang: Language; rate: numb
   const [mode, setMode] = useState('monthly');
   const [amount, setAmount] = useState('100');
   const [custom, setCustom] = useState(false);
-  useEffect(() => { setCurrency(currencyForLanguage(lang)); setAmount(lang === 'PT' ? '250' : '100'); setCustom(false); }, [lang]);
+  useEffect(() => { const c = currencyForLanguage(lang); setCurrency(c); setAmount(String(suggestedDonationAmount[c])); setCustom(false); }, [lang]);
   const [company, setCompany] = useState(false);
   const [copied, setCopied] = useState('');
   const copy = async (value: string) => {
@@ -22,7 +22,7 @@ export default function DonationBox({ lang, rate }: { lang: Language; rate: numb
   };
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
   const [interest, setInterest] = useState('I want more information');
-  const amounts = currency === 'USD' ? [50, 100, 250, 500] : [100, 250, 500, 1000];
+  const amounts = donationAmounts[currency];
   const paymentLink = mode === 'monthly' ? campaign.paymentLinks.monthly : mode === 'once' ? campaign.paymentLinks.once : campaign.paymentLinks.company;
   const recurringLink = recurringLinkForLanguage(lang);
   const submit = async (event: React.FormEvent<HTMLFormElement>) => {
@@ -51,13 +51,13 @@ export default function DonationBox({ lang, rate }: { lang: Language; rate: numb
       </div>}
       </div>
       <div className="min-w-0 rounded-lg border border-border bg-card p-5 shadow-xl sm:p-8">
-      <div className="mb-6 flex gap-2" aria-label={t('Moeda da contribuição', 'Donation currency')}>{(['BRL', 'USD'] as Currency[]).map(c => <Button key={c} variant={currency === c ? 'secondary' : 'outline'} aria-pressed={currency === c} className="flex-1 px-2" onClick={() => { setCurrency(c); setAmount(c === 'USD' ? '100' : '250'); }}>{c === 'BRL' ? '🇧🇷 Reais (R$)' : '🇺🇸 Dollar (US$)'}</Button>)}</div>
+      <div className="mb-6 flex gap-2" aria-label={t('Moeda da contribuição', 'Donation currency')}>{(['BRL', 'USD'] as Currency[]).map(c => <Button key={c} variant={currency === c ? 'secondary' : 'outline'} aria-pressed={currency === c} className="flex-1 px-2" onClick={() => { setCurrency(c); setAmount(String(suggestedDonationAmount[c])); }}>{c === 'BRL' ? '🇧🇷 Reais (R$)' : '🇺🇸 Dollar (US$)'}</Button>)}</div>
       <Tabs value={mode} onValueChange={v => { setMode(v); setCompany(false); }}>
       <TabsList className="grid h-auto w-full grid-cols-3 p-1"><TabsTrigger value="monthly" className="px-1 py-3 text-xs sm:text-sm"><Heart className="mr-1 h-3 w-3"/>{t('Mensal', 'Monthly')}</TabsTrigger><TabsTrigger value="once" className="px-1 py-3 text-xs sm:text-sm">{t('Oferta única', 'One-time')}</TabsTrigger><TabsTrigger value="company" className="px-1 py-3 text-xs sm:text-sm">{t('Empresas', 'Business')}</TabsTrigger></TabsList>
       {['monthly', 'once', 'company'].map(m => <TabsContent key={m} value={m}>
       <h3 className="mt-6 text-xl">{m === 'monthly' ? t('Construa um legado, mês a mês.', 'Build a legacy, month by month.') : m === 'once' ? t('Um passo decisivo até 31/12.', 'A decisive step by December 31.') : t('Sua empresa pode fazer a diferença.', 'Your business can make a difference.')}</h3>
       {m === 'company' && <><p className="mt-4 text-sm leading-6 text-muted-foreground">{t('Converse com a equipe sobre patrocínio institucional e documentação. Benefícios fiscais dependem da entidade recebedora e da legislação aplicável.', 'Contact our team about institutional sponsorship and documentation. Tax benefits depend on the receiving entity and applicable law.')}</p><Button variant="outline" className="mt-4 w-full whitespace-normal" onClick={() => setCompany(v => !v)}><Building2/>{t('Incluir dados da empresa', 'Add business details')}</Button></>}
-      <div className="mt-5 grid grid-cols-2 gap-3">{amounts.map((value, i) => <Button key={value} variant={!custom && amount === String(value) ? 'secondary' : 'outline'} aria-pressed={!custom && amount === String(value)} onClick={() => { setAmount(String(value)); setCustom(false); }} className="h-24 flex-col gap-1 whitespace-normal px-2">{i === 1 && <span className="text-[10px] uppercase text-primary">{t('Valor sugerido', 'Suggested amount')}</span>}<span className="text-lg">{formatMoney(value, currency)}{m === 'monthly' ? t('/mês', '/mo') : ''}</span><span className="text-xs opacity-75">≈ {formatMoney(convertAmount(value, currency, currency === 'USD' ? 'BRL' : 'USD', rate), currency === 'USD' ? 'BRL' : 'USD')}</span></Button>)}</div>
+      <div className="mt-5 grid grid-cols-2 gap-3">{amounts.map((value) => <Button key={value} variant={!custom && amount === String(value) ? 'secondary' : 'outline'} aria-pressed={!custom && amount === String(value)} onClick={() => { setAmount(String(value)); setCustom(false); }} className="h-24 flex-col gap-1 whitespace-normal px-2">{value === suggestedDonationAmount[currency] && <span className="text-[10px] uppercase text-primary">{t('Valor sugerido', 'Suggested amount')}</span>}<span className="text-lg">{formatMoney(value, currency)}{m === 'monthly' ? t('/mês', '/mo') : ''}</span><span className="text-xs opacity-75">≈ {formatMoney(convertAmount(value, currency, currency === 'USD' ? 'BRL' : 'USD', rate), currency === 'USD' ? 'BRL' : 'USD')}</span></Button>)}</div>
       <Button variant="ghost" className="mt-2 w-full" onClick={() => { setCustom(true); setAmount(''); }}>{t('Outro valor', 'Other amount')}</Button>
       {custom && <label className="mt-3 block text-sm">{t('Valor da contribuição', 'Contribution amount')}<input type="number" min="1" step="0.01" value={amount} onChange={e => setAmount(e.target.value)} className="campaign-input"/>{Number(amount) > 0 && <span>≈ {formatMoney(convertAmount(Number(amount), currency, currency === 'USD' ? 'BRL' : 'USD', rate), currency === 'USD' ? 'BRL' : 'USD')}</span>}</label>}
       {m === 'monthly' && <p className="mt-4 text-xs leading-5 text-muted-foreground">{t('Manifeste seu interesse em uma parceria mensal. A equipe confirmará a recorrência, o cancelamento e a prestação de contas antes da adesão.', 'Express your interest in monthly partnership. Our team will confirm recurring payments, cancellation and reporting before enrollment.')}</p>}

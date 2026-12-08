@@ -18,6 +18,8 @@ export const campaign = {
   recurringLinks: { PT: '', EN: 'https://buy.stripe.com/dRm4gzgKp2FR5dY4q7cIE0i' },
   devotionalGift: { title: 'I Will Lift Mine Eyes', recurringAmountUsd: 40, oneTimeAboveUsd: 100 },
 };
+export const donationAmounts: Record<Currency, number[]> = { BRL: [50, 100, 250, 500], USD: [50, 100, 250, 500] };
+export const suggestedDonationAmount: Record<Currency, number> = { BRL: 250, USD: 100 };
 export function recurringLinkForLanguage(language: 'PT' | 'EN') {
   return campaign.recurringLinks[language];
 }
