@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import building from '@/assets/hero-building.png';
 import worship from '@/assets/church-worship.webp.asset.json';
 import congregation from '@/assets/church-congregation.webp.asset.json';
-import community from '@/assets/church-community.webp.asset.json';
+import community from '@/assets/church-community-group.jpg.asset.json';
 import type { Language } from './Money';
 
 // An absolute Lovable asset origin also serves these images on Netlify.
@@ -14,7 +14,7 @@ const slides = [
   { src: building, pt: 'Prédio da Mount Calvary em São Paulo', en: 'Mount Calvary building in São Paulo' },
   { src: assetUrl(worship.url), pt: 'Equipe de louvor da Mount Calvary', en: 'Mount Calvary worship team' },
   { src: assetUrl(congregation.url), pt: 'Comunidade reunida em adoração', en: 'Congregation gathered in worship' },
-  { src: assetUrl(community.url), pt: 'Comunidade Mount Calvary em São Paulo', en: 'Mount Calvary community in São Paulo' },
+  { src: assetUrl(community.url), pt: 'Equipe da Mount Calvary em ação missionária', en: 'Mount Calvary team on mission outreach' },
 ];
 
 export default function HeroCarousel({ lang }: { lang: Language }) {
