@@ -7,7 +7,7 @@ import { campaign, Currency, daysRemaining, progressPercent, currencyForLanguage
 import { useExchangeRate } from '@/hooks/useExchangeRate';
 import { Money, Language } from './Money';
 import DonationBox from './DonationBox';
-import building from '@/assets/hero-building.png';
+import HeroCarousel from './HeroCarousel';
 import logo from '@/assets/logo.png';
 import leaders from '@/assets/leaders.png';
 export default function YearEndCampaign() {
@@ -37,14 +37,14 @@ export default function YearEndCampaign() {
     </header>
     <main>
     <section id="top" className="relative overflow-hidden bg-secondary text-secondary-foreground">
-      <img src={building} alt={t('Prédio da Mount Calvary em São Paulo', 'Mount Calvary building in São Paulo')} className="absolute inset-0 h-full w-full object-cover object-center"/>
-      <div className="campaign-photo-overlay absolute inset-0"/>
-      <div className="relative mx-auto max-w-6xl px-5 py-9 md:py-20">
+      <HeroCarousel lang={lang}/>
+      <div className="campaign-photo-overlay pointer-events-none absolute inset-0"/>
+      <div className="pointer-events-none relative mx-auto max-w-6xl px-5 pt-9 pb-24 md:pt-20 md:pb-24">
       <span className="inline-flex items-center gap-2 rounded-full border border-primary/50 bg-secondary/60 px-3 py-2 text-xs text-primary"><Clock3 className="h-3 w-3"/>{t('Reta final • Meta até 31 de dezembro', 'Final stretch • December 31 goal')}</span>
       <h1 className="mt-5 max-w-2xl text-3xl leading-tight sm:text-5xl">{t('Um Milagre em Movimento.', 'A Miracle in Motion.')}<span className="mt-3 block text-primary">{t('Meta Crucial para 2026: ', 'Crucial 2026 Goal: ')}{formatMoney(convertAmount(campaign.crucialYearEndGoal, campaign.yearEndCurrency, currency, rate), currency, currency === 'BRL' ? 2 : 0)}.</span></h1>
       <p className="mt-5 max-w-xl text-base leading-7 text-secondary-foreground/85">{t('Cada contribuição nos aproxima da conquista do nosso prédio. Agora, precisamos de Parceiros Fundadores para dar o passo decisivo e expandir nosso impacto na comunidade.', 'Every contribution brings us closer to securing our building. Now we need Founding Partners to take the decisive step and expand our impact in the community.')}</p>
       <div className="mt-7 flex flex-wrap items-center gap-6 border-l-2 border-primary pl-4"><div><p className="mb-2 text-xs uppercase">{t('Meta Crucial para 2026', 'Crucial 2026 Goal')}</p><Money amount={campaign.crucialYearEndGoal} baseCurrency={campaign.yearEndCurrency} currency={currency} rate={rate}/></div><div className="border-l border-secondary-foreground/30 pl-6"><p className="text-3xl font-semibold text-primary">{days}</p><p className="text-xs">{t('dias para fazer parte', 'days to be part of it')}</p></div></div>
-      <Button asChild className="mt-8 h-auto min-h-14 max-w-full whitespace-normal px-5 py-3 text-base motion-safe:animate-[campaign-pulse_3s_ease-in-out_infinite]"><a href="#donation">{cta}</a></Button>
+      <Button asChild className="pointer-events-auto mt-8 h-auto min-h-14 max-w-full whitespace-normal px-5 py-3 text-base motion-safe:animate-[campaign-pulse_3s_ease-in-out_infinite]"><a href="#donation">{cta}</a></Button>
       <p className="mt-5 flex items-center gap-2 text-xs text-secondary-foreground/75"><ShieldCheck className="h-4 w-4"/>{t('Fé que constrói. Generosidade que transforma.', 'Faith that builds. Generosity that transforms.')}</p>
       </div>
     </section>

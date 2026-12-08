@@ -9,5 +9,7 @@
 - [x] Use approved video in both PT and EN versions (same video for now).
 - [x] Add official Instagram link.
 
-- [ ] Confirm the contact destination and verify a real submission reaches the owner (blocked: choice between existing Netlify and Lovable Cloud).
+- [ ] Verify a real contact submission reaches the owner on the chosen Netlify service (blocked: published deployment and access to received submissions).
 - [x] Adjust contact forms independently of donation amounts and use the official green WhatsApp button.
+- [x] Add the three supplied photos to the hero carousel alongside the building, with manual navigation and pause controls.
+- [ ] Add a short real background video to the carousel (blocked: video file not supplied).
