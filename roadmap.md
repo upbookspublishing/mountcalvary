@@ -15,5 +15,5 @@
 - [ ] Add a short real background video to the carousel (blocked: video file not supplied).
 - [x] Use the same official TLCC PayPal destination for English recurring partners, remove Zelle from English, and keep the supplied devotional gift conditions.
 - [x] Add the supplied TLCC fiscal sponsorship statement to the English donation section and align the English tax FAQ.
-- [x] Add the English-only official TLCC PayPal donation link and QR Code while Givelify is pending, and align the English tax statement's scope.
+- [x] Use only the English-only official TLCC PayPal donation link and QR Code, remove the legacy Mount Calvary PayPal QR, and align the English tax statement and FAQ.
 - [ ] Add the official TLCC Givelify campaign donation link (blocked: Givelify availability and owner-supplied URL).

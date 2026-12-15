@@ -6,7 +6,6 @@ import { Button } from '@/components/ui/button';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
 import { campaign, Currency, currencyForLanguage, convertAmount, donationAmounts, formatMoney, paypalLinkForLanguage, recurringLinkForLanguage, suggestedDonationAmount, zelleAvailableForLanguage } from '@/config/campaign';
 import { Language } from './Money';
-import qr from '@/assets/paypal-donation-qr.jpeg';
 import tlccQr from '@/assets/tlcc-paypal-qr.jpeg.asset.json';
 import devotional from '@/assets/i-will-lift-mine-eyes.png.asset.json';
 export default function DonationBox({ lang, rate }: { lang: Language; rate: number }) {
@@ -27,7 +26,7 @@ export default function DonationBox({ lang, rate }: { lang: Language; rate: numb
   const paymentLink = mode === 'monthly' ? campaign.paymentLinks.monthly : mode === 'once' ? campaign.paymentLinks.once : campaign.paymentLinks.company;
   const recurringLink = recurringLinkForLanguage(lang);
   const paypalLink = paypalLinkForLanguage(lang);
-  const donationQr = lang === 'EN' ? new URL(tlccQr.url, 'https://mountcalvary.lovable.app').href : qr;
+  const donationQr = new URL(tlccQr.url, 'https://mountcalvary.lovable.app').href;
   const submit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const form = event.currentTarget;
@@ -40,10 +39,12 @@ export default function DonationBox({ lang, rate }: { lang: Language; rate: numb
   return <section id="donation" className="scroll-mt-6 bg-accent py-16 md:py-24">
     <div className="mx-auto grid max-w-6xl gap-10 px-5 lg:grid-cols-[.85fr_1.15fr] lg:gap-16">
       <div><p className="campaign-kicker">{t('PARCEIROS FUNDADORES', 'FOUNDING PARTNERS')}</p><h2 className="mt-4 text-3xl leading-tight md:text-4xl">{t('O próximo capítulo começa com você.', 'The next chapter begins with you.')}</h2><p className="mt-5 leading-7 text-muted-foreground">{t('Uma contribuição. Uma família. Um legado que atravessa gerações. Escolha como deseja caminhar conosco.', 'One contribution. One family. A legacy across generations. Choose how you would like to partner with us.')}</p>
-      <div className="mt-8 flex gap-3 border-t border-border pt-6"><LockKeyhole className="shrink-0 text-primary"/><p className="text-sm leading-6 text-muted-foreground">{t('Doações pelo QR Code oficial do PayPal. Nenhum pagamento é processado neste formulário.', 'Donate using TLCC’s official PayPal QR code. This form does not process a payment.')}</p></div>
-      <img src={donationQr} alt={t('QR Code oficial do PayPal para doações', 'Official TLCC PayPal donation QR code')} className="mt-7 w-full max-w-[240px] rounded-lg" loading="lazy"/>
-      <p className="mt-3 font-semibold">{t('Escaneie para doar com PayPal', 'Scan to donate through TLCC PayPal')}</p><p className="mt-2 break-all text-sm text-muted-foreground">{campaign.email}</p>
-      {paypalLink && <Button asChild size="lg" className="mt-5 h-auto min-h-12 w-full whitespace-normal py-3"><a href={paypalLink} target="_blank" rel="noopener noreferrer"><CreditCard className="shrink-0"/>Donate through TLCC PayPal<ArrowRight className="shrink-0"/></a></Button>}
+      {paypalLink && <>
+      <div className="mt-8 flex gap-3 border-t border-border pt-6"><LockKeyhole className="shrink-0 text-primary"/><p className="text-sm leading-6 text-muted-foreground">Donate using TLCC’s official PayPal QR code. This form does not process a payment.</p></div>
+      <img src={donationQr} alt="Official TLCC PayPal donation QR code" className="mt-7 w-full max-w-[240px] rounded-lg" loading="lazy"/>
+      <p className="mt-3 font-semibold">Scan to donate through TLCC PayPal</p>
+      <Button asChild size="lg" className="mt-5 h-auto min-h-12 w-full whitespace-normal py-3"><a href={paypalLink} target="_blank" rel="noopener noreferrer"><CreditCard className="shrink-0"/>Donate through TLCC PayPal<ArrowRight className="shrink-0"/></a></Button>
+      </>}
       {recurringLink && <div className="mt-7 border-t border-border pt-6">
         <Button asChild size="lg" className="h-auto min-h-12 w-full whitespace-normal py-3"><a href={recurringLink} target="_blank" rel="noopener noreferrer"><Heart className="shrink-0"/>Become a recurring partner<ArrowRight className="shrink-0"/></a></Button>
         <div className="mt-8">
@@ -74,7 +75,7 @@ export default function DonationBox({ lang, rate }: { lang: Language; rate: numb
         {copied === 'error' && <p role="alert" className="mt-2 text-xs text-destructive">{t('Copie o endereço manualmente.', 'Copy the address manually.')}</p>}
         <p className="mt-3 text-xs leading-5 text-muted-foreground">{t('Confirme o nome do destinatário no aplicativo antes de concluir. Este site não confirma transferências.', 'Verify the recipient in your payment app before completing. This website does not confirm transfers.')}</p>
       </div>}
-      {paymentLink ? <Button asChild className="mt-6 w-full"><a href={paymentLink} target="_blank" rel="noopener noreferrer"><CreditCard/>{t('Doar agora', 'Donate now')}</a></Button> : <p className="mt-5 text-sm leading-6 text-muted-foreground">{t('Para parceria mensal ou outros meios de pagamento, envie seus dados abaixo. O QR Code oficial do PayPal também está disponível.', 'For monthly partnership or other payment methods, send your details below. The official PayPal QR code is also available.')}</p>}
+      {paymentLink ? <Button asChild className="mt-6 w-full"><a href={paymentLink} target="_blank" rel="noopener noreferrer"><CreditCard/>{t('Doar agora', 'Donate now')}</a></Button> : <p className="mt-5 text-sm leading-6 text-muted-foreground">{t('Para parceria mensal ou outros meios de pagamento, envie seus dados abaixo.', 'For monthly partnership or other payment methods, send your details below. The official TLCC PayPal QR code is also available.')}</p>}
       <form id="founding-partners" name="founding-partners" method="POST" data-netlify="true" netlify-honeypot="bot-field" onSubmit={submit} onChange={() => setStatus('idle')} className="mt-6 scroll-mt-6 border-t border-border pt-6">
       <input type="hidden" name="form-name" value="founding-partners"/><input name="bot-field" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true"/>
       <h3 className="mb-4 text-lg">{t('Entre em contato', 'Get in touch')}</h3>
