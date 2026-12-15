@@ -8,7 +8,7 @@ import magazineCover from '@/assets/magazine-cover.jpeg';
 export default function News() {
   const { lang, t } = useLanguage();
   return <main>
-    <PageHero kicker={t('Notícias e revista', 'News & magazine')} title={t('O que está acontecendo na Mount Calvary.', 'What is happening at Mount Calvary.')} lead={t('A revista do ministério e as notícias de cada mês.', 'The ministry magazine and each month’s news.')}/>
+    <PageHero kicker={t('Notícias', 'News')} title={t('O que está acontecendo na Mount Calvary.', 'What is happening at Mount Calvary.')} lead={t('A revista do ministério e as notícias de cada mês.', 'The ministry magazine and each month’s news.')}/>
     <section className="px-5 py-14 md:py-20">
       <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-[.7fr_1.3fr] md:items-center md:gap-16">
         <img src={magazineCover} alt={t('Capa da Legacy Ministry Magazine', 'Legacy Ministry Magazine cover')} loading="lazy" className="mx-auto aspect-[3/4] w-full max-w-xs rounded-lg border border-border object-cover shadow-xl"/>

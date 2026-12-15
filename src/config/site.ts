@@ -8,7 +8,7 @@ export const navigation: { path: string; label: Text }[] = [
   { path: '/media', label: { PT: 'Mídia', EN: 'Media' } },
   { path: '/partner', label: { PT: 'Seja um Parceiro', EN: 'Become a Partner' } },
   { path: '/our-pastor', label: { PT: 'Nosso Pastor', EN: 'Our Pastor' } },
-  { path: '/news', label: { PT: 'Notícias e Revista', EN: 'News & Magazine' } },
+  { path: '/news', label: { PT: 'Notícias', EN: 'News' } },
   { path: '/leadership-school', label: { PT: 'Escola de Liderança', EN: 'Leadership School' } },
 ];
 
