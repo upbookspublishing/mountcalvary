@@ -95,6 +95,11 @@ export default function DonationBox({ lang, rate }: { lang: Language; rate: numb
           <p>Total Life Christian Center maintains oversight, control, and discretion over contributed funds to ensure their use in furtherance of approved charitable and religious purposes.</p>
           <p>Thank you for your generosity and partnership in advancing the Kingdom across nations.</p>
         </div>
+        <div className="mt-6 border-t border-border pt-5 text-sm leading-6 text-muted-foreground">
+          <p className="font-semibold text-foreground">TLCC-administered giving through Givelify</p>
+          <p className="mt-2">For a donation through this fiscal sponsorship, contact our partnerships team for TLCC’s official Givelify campaign donation details and available tax documentation. The tax-deductibility statement above applies to donations received and administered by TLCC, not automatically to the other payment methods listed on this page.</p>
+          <a href={`mailto:${campaign.email}`} className="mt-3 inline-block break-all font-medium text-foreground underline">Contact the partnerships team</a>
+        </div>
       </div>
     </section>}
   </section>;

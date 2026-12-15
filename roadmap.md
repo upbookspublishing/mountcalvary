@@ -15,4 +15,5 @@
 - [ ] Add a short real background video to the carousel (blocked: video file not supplied).
 - [x] Add English-only official recurring link below PayPal and supplied devotional with US$40 recurring / above US$100 one-time conditions.
 - [x] Add the supplied TLCC fiscal sponsorship statement to the English donation section and align the English tax FAQ.
-- [ ] Identify which donation methods TLCC receives and administers (blocked: owner confirmation).
+- [x] Identify Givelify as the owner-confirmed TLCC-administered donation method and clarify the English tax statement's scope.
+- [ ] Add the official TLCC Givelify campaign donation link (blocked: owner-supplied URL).
