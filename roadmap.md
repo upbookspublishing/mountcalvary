@@ -13,7 +13,7 @@
 - [x] Adjust contact forms independently of donation amounts and use the official green WhatsApp button.
 - [x] Add the three supplied photos to the hero carousel alongside the building, with manual navigation and pause controls.
 - [ ] Add a short real background video to the carousel (blocked: video file not supplied).
-- [x] Add English-only official recurring link below PayPal and supplied devotional with US$40 recurring / above US$100 one-time conditions.
+- [x] Use the same official TLCC PayPal destination for English recurring partners, remove Zelle from English, and keep the supplied devotional gift conditions.
 - [x] Add the supplied TLCC fiscal sponsorship statement to the English donation section and align the English tax FAQ.
 - [x] Add the English-only official TLCC PayPal donation link and QR Code while Givelify is pending, and align the English tax statement's scope.
 - [ ] Add the official TLCC Givelify campaign donation link (blocked: Givelify availability and owner-supplied URL).

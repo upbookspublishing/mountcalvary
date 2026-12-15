@@ -4,7 +4,7 @@ import WhatsAppIcon from '@/components/WhatsAppIcon';
 import { submitContact } from '@/lib/contactSubmission';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
-import { campaign, Currency, currencyForLanguage, convertAmount, donationAmounts, formatMoney, paypalLinkForLanguage, recurringLinkForLanguage, suggestedDonationAmount } from '@/config/campaign';
+import { campaign, Currency, currencyForLanguage, convertAmount, donationAmounts, formatMoney, paypalLinkForLanguage, recurringLinkForLanguage, suggestedDonationAmount, zelleAvailableForLanguage } from '@/config/campaign';
 import { Language } from './Money';
 import qr from '@/assets/paypal-donation-qr.jpeg';
 import tlccQr from '@/assets/tlcc-paypal-qr.jpeg.asset.json';
@@ -67,13 +67,13 @@ export default function DonationBox({ lang, rate }: { lang: Language; rate: numb
       {m === 'monthly' && <p className="mt-4 text-xs leading-5 text-muted-foreground">{t('Manifeste seu interesse em uma parceria mensal. A equipe confirmará a recorrência, o cancelamento e a prestação de contas antes da adesão.', 'Express your interest in monthly partnership. Our team will confirm recurring payments, cancellation and reporting before enrollment.')}</p>}
       </TabsContent>)}
       </Tabs>
-      <div className="mt-6 border-y border-border py-5">
+      {(currency === 'BRL' || zelleAvailableForLanguage(lang)) && <div className="mt-6 border-y border-border py-5">
         <p className="text-sm font-semibold">{currency === 'BRL' ? t('Doar com PIX', 'Give with PIX') : t('Doar com Zelle', 'Give with Zelle')}</p>
         <p className="mt-2 break-all text-sm text-muted-foreground">{currency === 'BRL' ? campaign.pixKey : campaign.zelleAddress}</p>
         <Button type="button" variant="outline" className="mt-3 w-full" onClick={() => copy(currency === 'BRL' ? campaign.pixKey : campaign.zelleAddress)}><Copy/>{copied === (currency === 'BRL' ? campaign.pixKey : campaign.zelleAddress) ? t('Copiado!', 'Copied!') : currency === 'BRL' ? t('Copiar chave PIX', 'Copy PIX key') : t('Copiar e-mail Zelle', 'Copy Zelle email')}</Button>
         {copied === 'error' && <p role="alert" className="mt-2 text-xs text-destructive">{t('Copie o endereço manualmente.', 'Copy the address manually.')}</p>}
         <p className="mt-3 text-xs leading-5 text-muted-foreground">{t('Confirme o nome do destinatário no aplicativo antes de concluir. Este site não confirma transferências.', 'Verify the recipient in your payment app before completing. This website does not confirm transfers.')}</p>
-      </div>
+      </div>}
       {paymentLink ? <Button asChild className="mt-6 w-full"><a href={paymentLink} target="_blank" rel="noopener noreferrer"><CreditCard/>{t('Doar agora', 'Donate now')}</a></Button> : <p className="mt-5 text-sm leading-6 text-muted-foreground">{t('Para parceria mensal ou outros meios de pagamento, envie seus dados abaixo. O QR Code oficial do PayPal também está disponível.', 'For monthly partnership or other payment methods, send your details below. The official PayPal QR code is also available.')}</p>}
       <form id="founding-partners" name="founding-partners" method="POST" data-netlify="true" netlify-honeypot="bot-field" onSubmit={submit} onChange={() => setStatus('idle')} className="mt-6 scroll-mt-6 border-t border-border pt-6">
       <input type="hidden" name="form-name" value="founding-partners"/><input name="bot-field" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true"/>

@@ -1,10 +1,11 @@
 import { describe, test } from 'node:test';
 import assert from 'node:assert/strict';
-import { campaign, convertAmount, daysRemaining, progressPercent, validRate, currencyForLanguage, donationAmounts, paypalLinkForLanguage, recurringLinkForLanguage, suggestedDonationAmount } from '../src/config/campaign';
+import { campaign, convertAmount, daysRemaining, progressPercent, validRate, currencyForLanguage, donationAmounts, paypalLinkForLanguage, recurringLinkForLanguage, suggestedDonationAmount, zelleAvailableForLanguage } from '../src/config/campaign';
 describe('campaign amounts', () => {
   test('Portuguese donations start at BRL 50 per month', () => { assert.equal(donationAmounts.BRL[0], 50); assert.equal(suggestedDonationAmount.BRL, 250); });
   test('English donations start at USD 50 per month', () => { assert.equal(donationAmounts.USD[0], 50); assert.equal(suggestedDonationAmount.USD, 100); });
-  test('English recurring destination is the approved Stripe link', () => assert.equal(recurringLinkForLanguage('EN'), 'https://buy.stripe.com/dRm4gzgKp2FR5dY4q7cIE0i'));
+  test('English recurring partner destination is the approved TLCC PayPal link', () => { assert.equal(recurringLinkForLanguage('EN'), paypalLinkForLanguage('EN')); assert.equal(recurringLinkForLanguage('EN'), 'https://www.paypal.com/donate/?hosted_button_id=BJ3698FDHT8ZG'); });
+  test('Zelle is unavailable in English but remains in Portuguese', () => { assert.equal(zelleAvailableForLanguage('EN'), false); assert.equal(zelleAvailableForLanguage('PT'), true); });
   test('Portuguese must not offer the recurring destination', () => assert.equal(recurringLinkForLanguage('PT'), ''));
   test('devotional recurring gift amount is USD 40', () => assert.equal(campaign.devotionalGift.recurringAmountUsd, 40));
   test('devotional one-time gift must be above USD 100', () => assert.equal(campaign.devotionalGift.oneTimeAboveUsd, 100));

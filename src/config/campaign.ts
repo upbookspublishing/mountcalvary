@@ -16,7 +16,7 @@ export const campaign = {
   paypalLinks: { PT: '', EN: 'https://www.paypal.com/donate/?hosted_button_id=BJ3698FDHT8ZG' },
   pixKey: 'parceirosmontecalvario@gmail.com',
   zelleAddress: 'eneasfrancisco@hotmail.com',
-  recurringLinks: { PT: '', EN: 'https://buy.stripe.com/dRm4gzgKp2FR5dY4q7cIE0i' },
+  recurringLinks: { PT: '', EN: 'https://www.paypal.com/donate/?hosted_button_id=BJ3698FDHT8ZG' },
   devotionalGift: { title: 'I Will Lift Mine Eyes', recurringAmountUsd: 40, oneTimeAboveUsd: 100 },
 };
 export const donationAmounts: Record<Currency, number[]> = { BRL: [50, 100, 250, 500], USD: [50, 100, 250, 500] };
@@ -26,6 +26,9 @@ export function recurringLinkForLanguage(language: 'PT' | 'EN') {
 }
 export function paypalLinkForLanguage(language: 'PT' | 'EN') {
   return campaign.paypalLinks[language];
+}
+export function zelleAvailableForLanguage(language: 'PT' | 'EN') {
+  return language === 'PT';
 }
 export function convertAmount(amount: number, from: Currency, to: Currency, rate: number) {
   if (from === to) return amount;
