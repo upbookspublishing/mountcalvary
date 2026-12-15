@@ -2,7 +2,7 @@
 - [x] Test currency math, deadline, donation controls and mobile layout.
 - [x] Add official PIX and Zelle copy controls and partnerships WhatsApp.
 - [ ] Configure remaining card, wallets and ACH destinations (blocked: verified payment links).
-- [ ] Add verified testimonials, social metrics and fiscal claims (blocked: confirmation).
+- [ ] Add verified testimonials and social metrics (blocked: confirmation).
 - [ ] Set building social-preview image (blocked: approved public HTTPS image URL).
 - [x] Update December 2026 goal to BRL 200,000, crucial goal to BRL 180,000, building price to BRL 4,000,000 and paid amount to BRL 690,000 with calculated progress and language-specific currency.
 - [x] Add floating official WhatsApp and Facebook link.
@@ -14,3 +14,5 @@
 - [x] Add the three supplied photos to the hero carousel alongside the building, with manual navigation and pause controls.
 - [ ] Add a short real background video to the carousel (blocked: video file not supplied).
 - [x] Add English-only official recurring link below PayPal and supplied devotional with US$40 recurring / above US$100 one-time conditions.
+- [x] Add the supplied TLCC fiscal sponsorship statement to the English donation section and align the English tax FAQ.
+- [ ] Identify which donation methods TLCC receives and administers (blocked: owner confirmation).

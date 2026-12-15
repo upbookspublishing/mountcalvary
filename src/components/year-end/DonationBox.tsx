@@ -85,5 +85,17 @@ export default function DonationBox({ lang, rate }: { lang: Language; rate: numb
       <Button asChild variant={campaign.paymentLinks.whatsapp ? 'whatsapp' : 'link'} className="mt-3 h-auto w-full whitespace-normal"><a href={campaign.paymentLinks.whatsapp || `mailto:${campaign.email}`} target="_blank" rel="noopener noreferrer">{campaign.paymentLinks.whatsapp ? <WhatsAppIcon/> : <Mail/>}{t('Falar com a equipe de parcerias', 'Contact the partnerships team')}</a></Button>
       </div>
     </div>
+    {lang === 'EN' && <section aria-labelledby="fiscal-sponsorship-title" className="mx-auto mt-12 max-w-6xl px-5">
+      <div className="rounded-lg border border-primary/40 bg-card p-6 sm:p-8">
+        <p className="campaign-kicker">U.S. donors · Fiscal sponsorship</p>
+        <h2 id="fiscal-sponsorship-title" className="mt-3 text-2xl leading-tight sm:text-3xl">Advancing the Kingdom Together Through Generosity</h2>
+        <div className="mt-6 space-y-4 text-sm leading-7 text-muted-foreground sm:text-base">
+          <p>Total Life Christian Center (TLCC), a U.S.-based nonprofit religious organization, is honored to come alongside Mount Calvary Church of God in Christ (COGIC) in São Paulo, Brazil, as its fiscal sponsor, supporting its ministry, outreach, and community impact.</p>
+          <p>Through this fiscal sponsorship, donations made in U.S. dollars (USD) are received and administered by Total Life Christian Center and are tax-deductible for U.S. federal income tax purposes to the extent permitted by law.</p>
+          <p>Total Life Christian Center maintains oversight, control, and discretion over contributed funds to ensure their use in furtherance of approved charitable and religious purposes.</p>
+          <p>Thank you for your generosity and partnership in advancing the Kingdom across nations.</p>
+        </div>
+      </div>
+    </section>}
   </section>;
 }
