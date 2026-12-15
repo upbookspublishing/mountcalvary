@@ -3,8 +3,8 @@ export const campaign = {
   baseCurrency: 'BRL' as Currency,
   totalBuildingGoal: 4000000,
   alreadyPaidAmount: 690000,
-  yearEndSprintGoal: 200000,
-  crucialYearEndGoal: 180000,
+  yearEndSprintGoal: 225000,
+  crucialYearEndGoal: 225000,
   yearEndCurrency: 'BRL' as Currency,
   videos: { PT: 'https://www.youtube.com/embed/HsdcqlBABCU', EN: 'https://www.youtube.com/embed/HsdcqlBABCU' },
   socials: { facebook: 'https://www.facebook.com/cogicmontecalvario/', instagram: 'https://www.instagram.com/cogicmontecalvario/' },
@@ -13,6 +13,7 @@ export const campaign = {
   deadline: '2026-12-31T23:59:59-03:00',
   email: 'mountcalvaryintl@gmail.com',
   paymentLinks: { monthly: '', once: '', company: '', whatsapp: 'https://wa.me/5511942274901' },
+  paypalLinks: { PT: '', EN: 'https://www.paypal.com/donate/?hosted_button_id=BJ3698FDHT8ZG' },
   pixKey: 'parceirosmontecalvario@gmail.com',
   zelleAddress: 'eneasfrancisco@hotmail.com',
   recurringLinks: { PT: '', EN: 'https://buy.stripe.com/dRm4gzgKp2FR5dY4q7cIE0i' },
@@ -22,6 +23,9 @@ export const donationAmounts: Record<Currency, number[]> = { BRL: [50, 100, 250,
 export const suggestedDonationAmount: Record<Currency, number> = { BRL: 250, USD: 100 };
 export function recurringLinkForLanguage(language: 'PT' | 'EN') {
   return campaign.recurringLinks[language];
+}
+export function paypalLinkForLanguage(language: 'PT' | 'EN') {
+  return campaign.paypalLinks[language];
 }
 export function convertAmount(amount: number, from: Currency, to: Currency, rate: number) {
   if (from === to) return amount;

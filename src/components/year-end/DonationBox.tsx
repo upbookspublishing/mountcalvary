@@ -4,9 +4,10 @@ import WhatsAppIcon from '@/components/WhatsAppIcon';
 import { submitContact } from '@/lib/contactSubmission';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
-import { campaign, Currency, currencyForLanguage, convertAmount, donationAmounts, formatMoney, recurringLinkForLanguage, suggestedDonationAmount } from '@/config/campaign';
+import { campaign, Currency, currencyForLanguage, convertAmount, donationAmounts, formatMoney, paypalLinkForLanguage, recurringLinkForLanguage, suggestedDonationAmount } from '@/config/campaign';
 import { Language } from './Money';
 import qr from '@/assets/paypal-donation-qr.jpeg';
+import tlccQr from '@/assets/tlcc-paypal-qr.jpeg.asset.json';
 import devotional from '@/assets/i-will-lift-mine-eyes.png.asset.json';
 export default function DonationBox({ lang, rate }: { lang: Language; rate: number }) {
   const t = (pt: string, en: string) => lang === 'PT' ? pt : en;
@@ -25,6 +26,8 @@ export default function DonationBox({ lang, rate }: { lang: Language; rate: numb
   const amounts = donationAmounts[currency];
   const paymentLink = mode === 'monthly' ? campaign.paymentLinks.monthly : mode === 'once' ? campaign.paymentLinks.once : campaign.paymentLinks.company;
   const recurringLink = recurringLinkForLanguage(lang);
+  const paypalLink = paypalLinkForLanguage(lang);
+  const donationQr = lang === 'EN' ? new URL(tlccQr.url, 'https://mountcalvary.lovable.app').href : qr;
   const submit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const form = event.currentTarget;
@@ -37,9 +40,10 @@ export default function DonationBox({ lang, rate }: { lang: Language; rate: numb
   return <section id="donation" className="scroll-mt-6 bg-accent py-16 md:py-24">
     <div className="mx-auto grid max-w-6xl gap-10 px-5 lg:grid-cols-[.85fr_1.15fr] lg:gap-16">
       <div><p className="campaign-kicker">{t('PARCEIROS FUNDADORES', 'FOUNDING PARTNERS')}</p><h2 className="mt-4 text-3xl leading-tight md:text-4xl">{t('O próximo capítulo começa com você.', 'The next chapter begins with you.')}</h2><p className="mt-5 leading-7 text-muted-foreground">{t('Uma contribuição. Uma família. Um legado que atravessa gerações. Escolha como deseja caminhar conosco.', 'One contribution. One family. A legacy across generations. Choose how you would like to partner with us.')}</p>
-      <div className="mt-8 flex gap-3 border-t border-border pt-6"><LockKeyhole className="shrink-0 text-primary"/><p className="text-sm leading-6 text-muted-foreground">{t('Doações pelo QR Code oficial do PayPal. Nenhum pagamento é processado neste formulário.', 'Donate using the official PayPal QR code. This form does not process a payment.')}</p></div>
-      <img src={qr} alt={t('QR Code oficial do PayPal para doações', 'Official PayPal donation QR code')} className="mt-7 w-full max-w-[240px] rounded-lg" loading="lazy"/>
-      <p className="mt-3 font-semibold">{t('Escaneie para doar com PayPal', 'Scan to donate with PayPal')}</p><p className="mt-2 break-all text-sm text-muted-foreground">{campaign.email}</p>
+      <div className="mt-8 flex gap-3 border-t border-border pt-6"><LockKeyhole className="shrink-0 text-primary"/><p className="text-sm leading-6 text-muted-foreground">{t('Doações pelo QR Code oficial do PayPal. Nenhum pagamento é processado neste formulário.', 'Donate using TLCC’s official PayPal QR code. This form does not process a payment.')}</p></div>
+      <img src={donationQr} alt={t('QR Code oficial do PayPal para doações', 'Official TLCC PayPal donation QR code')} className="mt-7 w-full max-w-[240px] rounded-lg" loading="lazy"/>
+      <p className="mt-3 font-semibold">{t('Escaneie para doar com PayPal', 'Scan to donate through TLCC PayPal')}</p><p className="mt-2 break-all text-sm text-muted-foreground">{campaign.email}</p>
+      {paypalLink && <Button asChild size="lg" className="mt-5 h-auto min-h-12 w-full whitespace-normal py-3"><a href={paypalLink} target="_blank" rel="noopener noreferrer"><CreditCard className="shrink-0"/>Donate through TLCC PayPal<ArrowRight className="shrink-0"/></a></Button>}
       {recurringLink && <div className="mt-7 border-t border-border pt-6">
         <Button asChild size="lg" className="h-auto min-h-12 w-full whitespace-normal py-3"><a href={recurringLink} target="_blank" rel="noopener noreferrer"><Heart className="shrink-0"/>Become a recurring partner<ArrowRight className="shrink-0"/></a></Button>
         <div className="mt-8">
@@ -96,9 +100,9 @@ export default function DonationBox({ lang, rate }: { lang: Language; rate: numb
           <p>Thank you for your generosity and partnership in advancing the Kingdom across nations.</p>
         </div>
         <div className="mt-6 border-t border-border pt-5 text-sm leading-6 text-muted-foreground">
-          <p className="font-semibold text-foreground">TLCC-administered giving through Givelify</p>
-          <p className="mt-2">For a donation through this fiscal sponsorship, contact our partnerships team for TLCC’s official Givelify campaign donation details and available tax documentation. The tax-deductibility statement above applies to donations received and administered by TLCC, not automatically to the other payment methods listed on this page.</p>
-          <a href={`mailto:${campaign.email}`} className="mt-3 inline-block break-all font-medium text-foreground underline">Contact the partnerships team</a>
+          <p className="font-semibold text-foreground">TLCC-administered giving through PayPal</p>
+          <p className="mt-2">While we await Givelify availability, U.S. donors can give through TLCC’s official PayPal donation link or QR code above. The tax-deductibility statement above applies to donations received and administered by TLCC through this PayPal destination, not automatically to the other payment methods listed on this page.</p>
+          <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2"><a href={paypalLink} target="_blank" rel="noopener noreferrer" className="break-all font-medium text-foreground underline">Donate through TLCC PayPal</a><a href={`mailto:${campaign.email}`} className="break-all font-medium text-foreground underline">Contact the partnerships team</a></div>
         </div>
       </div>
     </section>}

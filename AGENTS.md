@@ -4,7 +4,7 @@
 - Store video destinations per language in campaign configuration and remount the player on language changes to stop the previous playback.
 - Keep the year-end campaign isolated under `src/components/year-end`; preserve the earlier landing components for other campaigns.
 - Only offer payments through verified configured destinations; never simulate transactions or recurring enrollment.
-- Resolve recurring destinations by page language, not selected currency, so language-restricted links cannot leak through currency controls; keep devotional gift amounts in campaign configuration.
+- Resolve recurring and TLCC PayPal destinations and donation QR artwork by page language, not selected currency, so language-restricted payment methods cannot leak through currency controls; keep devotional gift amounts in campaign configuration.
 - Show U.S. fiscal sponsorship copy by page language, not currency selection; scope tax FAQ eligibility to sponsor-administered donations to avoid implying every payment destination qualifies.
 - Keep Netlify contact field names aligned with `public/__forms.html`, and reject preview submission attempts rather than treating static page responses as accepted contacts.
 - Route both campaign contact forms through the shared submission helper so validation and hosting safeguards remain consistent.

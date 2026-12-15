@@ -4,7 +4,7 @@
 - [ ] Configure remaining card, wallets and ACH destinations (blocked: verified payment links).
 - [ ] Add verified testimonials and social metrics (blocked: confirmation).
 - [ ] Set building social-preview image (blocked: approved public HTTPS image URL).
-- [x] Update December 2026 goal to BRL 200,000, crucial goal to BRL 180,000, building price to BRL 4,000,000 and paid amount to BRL 690,000 with calculated progress and language-specific currency.
+- [x] Align the hero and central December 2026 goals at BRL 225,000, with building price at BRL 4,000,000 and paid amount at BRL 690,000.
 - [x] Add floating official WhatsApp and Facebook link.
 - [x] Use approved video in both PT and EN versions (same video for now).
 - [x] Add official Instagram link.
@@ -15,5 +15,5 @@
 - [ ] Add a short real background video to the carousel (blocked: video file not supplied).
 - [x] Add English-only official recurring link below PayPal and supplied devotional with US$40 recurring / above US$100 one-time conditions.
 - [x] Add the supplied TLCC fiscal sponsorship statement to the English donation section and align the English tax FAQ.
-- [x] Identify Givelify as the owner-confirmed TLCC-administered donation method and clarify the English tax statement's scope.
-- [ ] Add the official TLCC Givelify campaign donation link (blocked: owner-supplied URL).
+- [x] Add the English-only official TLCC PayPal donation link and QR Code while Givelify is pending, and align the English tax statement's scope.
+- [ ] Add the official TLCC Givelify campaign donation link (blocked: Givelify availability and owner-supplied URL).
