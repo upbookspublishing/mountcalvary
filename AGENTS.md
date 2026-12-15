@@ -9,3 +9,5 @@
 - Keep Netlify contact field names aligned with `public/__forms.html`, and reject preview submission attempts rather than treating static page responses as accepted contacts.
 - Route both campaign contact forms through the shared submission helper so validation and hosting safeguards remain consistent.
 - Use Embla for the hero photo carousel with fixed foreground content, pause controls and reduced-motion support; resolve new CDN photo pointers against the published Lovable origin so Netlify can load them too.
+- Render every page inside `SiteLayout` and read the language from `useLanguage`, so the menu, footer and language choice stay shared across pages.
+- Keep menu entries, page videos per language and other owner-supplied page content in `src/config/site.ts`; an empty entry renders a reserved space, never invented content.

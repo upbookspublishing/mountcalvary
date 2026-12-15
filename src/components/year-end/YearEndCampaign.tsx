@@ -1,14 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowRight, BadgeCheck, Building2, Clock3, ShieldCheck, Globe2, Facebook, Instagram } from 'lucide-react';
+import { ArrowRight, Building2, Clock3, ShieldCheck, Globe2 } from 'lucide-react';
 import WhatsAppIcon from '@/components/WhatsAppIcon';
 import { Button } from '@/components/ui/button';
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from '@/components/ui/accordion';
 import { campaign, Currency, daysRemaining, progressPercent, currencyForLanguage, convertAmount, formatMoney } from '@/config/campaign';
 import { useExchangeRate } from '@/hooks/useExchangeRate';
-import { Money, Language } from './Money';
+import { Money } from './Money';
+import { useLanguage } from '@/hooks/useLanguage';
 import DonationBox from './DonationBox';
 import HeroCarousel from './HeroCarousel';
-import logo from '@/assets/logo.png';
 import leaders from '@/assets/leaders.png';
 import servicePhoto from '@/assets/community-service-clothing.jpg.asset.json';
 import evangelismPhoto from '@/assets/evangelism-outreach.jpg.asset.json';
@@ -17,14 +17,14 @@ import gatheringPhoto from '@/assets/church-gathering-auditorium.jpg.asset.json'
 // An absolute Lovable asset origin also serves these images on Netlify.
 const photoUrl = (url: string) => new URL(url, 'https://mountcalvary.lovable.app').href;
 export default function YearEndCampaign() {
-  const [lang, setLang] = useState<Language>('PT');
+  const { lang } = useLanguage();
   const [currency, setCurrency] = useState<Currency>(currencyForLanguage(lang));
   const [days, setDays] = useState(daysRemaining(new Date()));
   const [donationVisible, setDonationVisible] = useState(false);
   const { rate, live, loading } = useExchangeRate();
   const donationMarker = useRef<HTMLDivElement>(null);
   const t = (pt: string, en: string) => lang === 'PT' ? pt : en;
-  useEffect(() => { document.documentElement.lang = lang === 'PT' ? 'pt-BR' : 'en'; setCurrency(currencyForLanguage(lang)); }, [lang]);
+  useEffect(() => { setCurrency(currencyForLanguage(lang)); }, [lang]);
   useEffect(() => { const id = setInterval(() => setDays(daysRemaining(new Date())), 60000); return () => clearInterval(id); }, []);
   useEffect(() => {
     const observer = new IntersectionObserver(entries => setDonationVisible(entries.some(e => e.isIntersecting)), { threshold: 0 });
@@ -34,13 +34,7 @@ export default function YearEndCampaign() {
   const buildingProgress = progressPercent(campaign.alreadyPaidAmount, campaign.totalBuildingGoal);
   const progressLabel = new Intl.NumberFormat(lang === 'PT' ? 'pt-BR' : 'en-US', { maximumFractionDigits: 2 }).format(buildingProgress);
   const cta = <>{t('Quero ser Parceiro Fundador', 'Become a Founding Partner')}<ArrowRight/></>;
-  return <div className="year-end min-h-screen bg-background pb-24 text-foreground md:pb-0">
-    <header className="border-b border-border bg-card">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-4">
-        <a href="#top" className="flex min-w-0 items-center gap-3"><img src={logo} alt="Mount Calvary COGIC" className="h-12 w-12 shrink-0 object-contain"/><span className="text-sm font-semibold sm:text-lg">Mount Calvary COGIC<span className="mt-1 block text-[10px] font-normal uppercase text-muted-foreground sm:text-xs">São Paulo, Brazil</span></span></a>
-        <div className="flex items-center gap-5"><span className="hidden items-center gap-2 text-xs text-muted-foreground sm:flex"><BadgeCheck className="h-4 w-4 text-primary"/>{t('Campanha oficial', 'Official campaign')}</span><div className="flex rounded-md border border-border p-1">{(['PT','EN'] as Language[]).map(l => <Button key={l} size="sm" variant={l === lang ? 'secondary' : 'ghost'} aria-pressed={l === lang} onClick={() => setLang(l)} className="h-8 px-2 text-xs">{l}</Button>)}</div></div>
-      </div>
-    </header>
+  return <div className="year-end bg-background text-foreground">
     <main>
     <section id="top" className="relative overflow-hidden bg-secondary text-secondary-foreground">
       <HeroCarousel lang={lang}/>
@@ -78,7 +72,6 @@ export default function YearEndCampaign() {
       [t('Como funciona a recorrência?', 'How do recurring gifts work?'),t('A aba mensal registra seu interesse. Nenhuma assinatura é criada automaticamente; a equipe confirmará forma de pagamento, periodicidade e cancelamento com você.', 'The monthly tab records your interest. No subscription is created automatically; our team will confirm payment method, frequency and cancellation with you.')]
     ].map(([q,a],i) => <AccordionItem value={String(i)} key={q}><AccordionTrigger className="text-left">{q}</AccordionTrigger><AccordionContent className="leading-7 text-muted-foreground">{a}</AccordionContent></AccordionItem>)}</Accordion></div></section>
     </main>
-    <footer className="border-t border-border bg-card px-5 py-8"><div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4"><div className="flex items-center gap-3"><img src={logo} alt="Mount Calvary COGIC" className="h-10 w-10"/><p className="text-sm">Mount Calvary COGIC<span className="block text-xs text-muted-foreground">São Paulo, Brazil • © 2026</span></p></div><a href={`mailto:${campaign.email}`} className="break-all text-sm text-muted-foreground underline">{campaign.email}</a><div className="flex items-center gap-2"><Button asChild variant="ghost" size="icon"><a href={campaign.socials.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook"><Facebook/></a></Button>{campaign.socials.instagram && <Button asChild variant="ghost" size="icon"><a href={campaign.socials.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><Instagram/></a></Button>}</div></div></footer>
     {!donationVisible && <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card p-3 shadow-lg md:hidden"><div className="mx-auto flex max-w-lg items-center justify-between gap-3"><div className="min-w-0"><p className="text-[10px] text-muted-foreground">{t('Meta 31/12/2026', 'December 31, 2026 goal')}</p><Money amount={campaign.yearEndSprintGoal} baseCurrency={campaign.yearEndCurrency} currency={currency} rate={rate} compact/></div><Button asChild className="h-12 shrink-0 px-4"><a href="#donation">{t('Doar agora', 'Give now')}<ArrowRight/></a></Button></div></div>}
     <Button asChild variant="whatsapp" size="icon" className={`fixed right-4 z-50 h-14 w-14 rounded-full shadow-xl ${donationVisible ? 'bottom-5' : 'bottom-32 md:bottom-5'}`}><a href={campaign.paymentLinks.whatsapp} target="_blank" rel="noopener noreferrer" aria-label={t('Falar pelo WhatsApp', 'Chat on WhatsApp')} title="WhatsApp"><WhatsAppIcon className="!h-7 !w-7"/></a></Button>
   </div>;
