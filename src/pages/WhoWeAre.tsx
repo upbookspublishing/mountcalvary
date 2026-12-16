@@ -1,10 +1,9 @@
-import { ArrowRight, BookOpen } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
-import { PageHero, SectionHeading, EmptySlot } from '@/components/site/PageParts';
-import { churchStory } from '@/config/site';
+import { PageHero, SectionHeading } from '@/components/site/PageParts';
+import { churchStory, churchStoryHeading, churchStoryClosing, churchStoryPhotos } from '@/config/site';
 import { useLanguage } from '@/hooks/useLanguage';
-import building from '@/assets/hero-building.png';
 
 export default function WhoWeAre() {
   const { lang, t } = useLanguage();
@@ -14,17 +13,22 @@ export default function WhoWeAre() {
     [t('Enviar', 'Send'), t('Um lugar para impactar nossa cidade e as nações.', 'A place to impact our city and the nations.')],
   ];
   return <main>
-    <PageHero kicker={t('Quem somos', 'Who we are')} title={t('A história da Mount Calvary.', 'The Mount Calvary story.')} lead={t('Mount Calvary Church of God in Christ — São Paulo, Brasil.', 'Mount Calvary Church of God in Christ — São Paulo, Brazil.')}/>
+    <PageHero kicker={t('Quem somos', 'Who we are')} title={churchStoryHeading[lang]} lead={t('Mount Calvary Church of God in Christ — São Paulo, Brasil.', 'Mount Calvary Church of God in Christ — São Paulo, Brazil.')}/>
     <section className="px-5 py-14 md:py-20">
-      <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[1.1fr_.9fr] lg:items-start lg:gap-16">
+      <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[1.6fr_1fr] lg:items-start lg:gap-16">
         <article>
           <SectionHeading kicker={t('Nossa história', 'Our story')} title={t('Uma casa para a próxima geração.', 'A house for the next generation.')}/>
           <div className="mt-6 space-y-5 text-base leading-8 text-muted-foreground">
             {churchStory[lang].map(paragraph => <p key={paragraph}>{paragraph}</p>)}
           </div>
-          <EmptySlot icon={BookOpen} label={t('A história completa da igreja será publicada aqui em breve.', 'The full story of the church will be published here soon.')} className="mt-8 py-10"/>
+          <p className="mt-8 border-l-2 border-primary pl-5 font-display text-lg leading-8 text-foreground">{churchStoryClosing[lang]}</p>
         </article>
-        <img src={building} alt={t('Prédio da Mount Calvary em São Paulo', 'Mount Calvary building in São Paulo')} className="aspect-[4/5] w-full rounded-lg object-cover"/>
+        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-1">
+          {churchStoryPhotos.map((photo, index) => <figure key={photo.src}>
+            <img src={photo.src} alt={photo.caption[lang]} loading={index === 0 ? 'eager' : 'lazy'} className="h-auto w-full rounded-lg"/>
+            <figcaption className="mt-3 text-sm text-muted-foreground">{photo.caption[lang]}</figcaption>
+          </figure>)}
+        </div>
       </div>
     </section>
     <section className="bg-accent px-5 py-14 md:py-20">
