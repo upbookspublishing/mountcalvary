@@ -4,12 +4,22 @@ import deePhoto from '@/assets/missionary-dee-mariano.jpg.asset.json';
 import congregationPhoto from '@/assets/church-story-congregation.jpg.asset.json';
 import musiciansPhoto from '@/assets/church-story-musicians.jpg.asset.json';
 
+import welcomePhoto0 from '@/assets/welcome-church-vision.png.asset.json';
+import welcomePhoto1 from '@/assets/welcome-auditorium.jpg.asset.json';
+import welcomePhoto2 from '@/assets/welcome-ministry-moments.jpeg.asset.json';
+import welcomePhoto3 from '@/assets/welcome-woman-speaking.jpeg.asset.json';
+import welcomePhoto4 from '@/assets/welcome-congregation.jpeg.asset.json';
+import welcomePhoto5 from '@/assets/welcome-community-moments.jpg.asset.json';
+import welcomePhoto6 from '@/assets/welcome-worship-team.jpeg.asset.json';
+import welcomePhoto7 from '@/assets/welcome-preaching.jpeg.asset.json';
+import welcomePhoto8 from '@/assets/welcome-praise-moments.jpeg.asset.json';
+import welcomePhoto9 from '@/assets/welcome-congregation-praise.jpeg.asset.json';
 
 type Text = Record<Language, string>;
 
 // Menu order is the owner's; every path needs a matching <Route> in src/App.tsx.
 export const navigation: { path: string; label: Text }[] = [
-  { path: '/who-we-are', label: { PT: 'Quem Somos', EN: 'Who We Are' } },
+  { path: '/our-history', label: { PT: 'Nossa História', EN: 'Our History' } },
   { path: '/media', label: { PT: 'Mídia', EN: 'Media' } },
   { path: '/partner', label: { PT: 'Seja um Parceiro', EN: 'Become a Partner' } },
   { path: '/our-pastor', label: { PT: 'Nosso Pastor', EN: 'Our Pastor' } },
@@ -104,3 +114,26 @@ export function youtubeEmbedUrl(input: string) {
     : value.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/))([\w-]{11})/)?.[1];
   return id ? `https://www.youtube.com/embed/${id}` : '';
 }
+
+export const homePhotos: { src: string; caption: Text }[] = [
+  { src: new URL(welcomePhoto0.url, 'https://mountcalvary.lovable.app').href, caption: { PT: 'Monte Calvário: um milagre em movimento', EN: 'Mount Calvary: a miracle in motion' } },
+  { src: new URL(welcomePhoto1.url, 'https://mountcalvary.lovable.app').href, caption: { PT: 'Nossa comunidade reunida', EN: 'Our community gathered together' } },
+  { src: new URL(welcomePhoto2.url, 'https://mountcalvary.lovable.app').href, caption: { PT: 'Momentos do ministério', EN: 'Ministry moments' } },
+  { src: new URL(welcomePhoto3.url, 'https://mountcalvary.lovable.app').href, caption: { PT: 'Uma mensagem de fé', EN: 'A message of faith' } },
+  { src: new URL(welcomePhoto4.url, 'https://mountcalvary.lovable.app').href, caption: { PT: 'Juntos em comunhão', EN: 'Together in fellowship' } },
+  { src: new URL(welcomePhoto5.url, 'https://mountcalvary.lovable.app').href, caption: { PT: 'Vida em comunidade', EN: 'Life in community' } },
+  { src: new URL(welcomePhoto6.url, 'https://mountcalvary.lovable.app').href, caption: { PT: 'Nossa equipe de louvor', EN: 'Our worship team' } },
+  { src: new URL(welcomePhoto7.url, 'https://mountcalvary.lovable.app').href, caption: { PT: 'A Palavra compartilhada', EN: 'Sharing the Word' } },
+  { src: new URL(welcomePhoto8.url, 'https://mountcalvary.lovable.app').href, caption: { PT: 'Momentos de adoração', EN: 'Moments of worship' } },
+  { src: new URL(welcomePhoto9.url, 'https://mountcalvary.lovable.app').href, caption: { PT: 'Nossa comunidade em louvor', EN: 'Our community in praise' } },
+ ];
+
+export type ChurchEvent = { title: Text; day: Text; time?: string; location?: Text };
+// Only publish actual schedule details supplied by the church.
+export const churchEvents: ChurchEvent[] = [
+  { title: { PT: 'Culto da Família', EN: 'Family Worship Service' }, day: { PT: 'Domingos', EN: 'Sundays' }, time: '10:00' },
+  { title: { PT: 'Culto da Palavra', EN: 'Word Service' }, day: { PT: 'Quartas-feiras', EN: 'Wednesdays' }, time: '20:00' },
+  { title: { PT: 'Ceia do Senhor', EN: 'The Lord’s Supper' }, day: { PT: 'Primeiro domingo do mês', EN: 'First Sunday of the month' } },
+  { title: { PT: 'Culto Evangelístico', EN: 'Evangelistic Service' }, day: { PT: 'Segundo domingo do mês', EN: 'Second Sunday of the month' } },
+  { title: { PT: 'Consagração e escola de líderes', EN: 'Consecration and Leadership School' }, day: { PT: 'Primeiro sábado do mês', EN: 'First Saturday of the month' } },
+];

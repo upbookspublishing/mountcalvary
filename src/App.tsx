@@ -2,10 +2,11 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { LanguageProvider } from "@/hooks/useLanguage";
 import SiteLayout from "@/components/site/SiteLayout";
 import Index from "./pages/Index";
+import YearEndCampaign from "@/components/year-end/YearEndCampaign";
 import WhoWeAre from "./pages/WhoWeAre";
 import Media from "./pages/Media";
 import Partner from "./pages/Partner";
@@ -26,7 +27,9 @@ const App = () => (
           <Routes>
             <Route element={<SiteLayout />}>
               <Route path="/" element={<Index />} />
-              <Route path="/who-we-are" element={<WhoWeAre />} />
+              <Route path="/our-history" element={<WhoWeAre />} />
+              <Route path="/who-we-are" element={<Navigate to="/our-history" replace />} />
+              <Route path="/campaign" element={<YearEndCampaign />} />
               <Route path="/media" element={<Media />} />
               <Route path="/partner" element={<Partner />} />
               <Route path="/our-pastor" element={<OurPastor />} />

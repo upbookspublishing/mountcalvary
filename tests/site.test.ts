@@ -1,9 +1,11 @@
 import { describe, test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mediaVideos, monthlyNews, navigation, pastorVideos, youtubeEmbedUrl } from '../src/config/site';
+import { churchEvents, mediaVideos, monthlyNews, navigation, pastorVideos, youtubeEmbedUrl } from '../src/config/site';
 
 describe('site pages', () => {
-  test('menu holds the six requested pages in order', () => assert.deepEqual(navigation.map(item => item.label.EN), ['Who We Are', 'Media', 'Become a Partner', 'Our Pastor', 'News', 'Leadership School']));
+  test('menu holds the six requested pages in order', () => assert.deepEqual(navigation.map(item => item.label.EN), ['Our History', 'Media', 'Become a Partner', 'Our Pastor', 'News', 'Leadership School']));
+  test('weekly gatherings keep the supplied days and times', () => assert.deepEqual(churchEvents.slice(0, 2).map(event => [event.title.PT, event.day.PT, event.time]), [['Culto da Família', 'Domingos', '10:00'], ['Culto da Palavra', 'Quartas-feiras', '20:00']]));
+  test('monthly gatherings keep the supplied recurrence without invented times', () => assert.deepEqual(churchEvents.slice(2).map(event => [event.title.PT, event.day.PT, event.time]), [['Ceia do Senhor', 'Primeiro domingo do mês', undefined], ['Culto Evangelístico', 'Segundo domingo do mês', undefined], ['Consagração e escola de líderes', 'Primeiro sábado do mês', undefined]]));
   test('Portuguese media page shows the six requested videos in order', () => assert.deepEqual(mediaVideos.PT.map(youtubeEmbedUrl), [
     'https://www.youtube.com/embed/NzOTx8RiZUQ',
     'https://www.youtube.com/embed/_0pI_ZyaWxI',

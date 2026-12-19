@@ -21,3 +21,8 @@
 - [ ] Fill the reserved spaces on the new pages (blocked: owner content — Bishop's photo and biography, 3 pastor videos per language, 5 more media videos, 2 more photos, magazine link, monthly news, school photos and methodology).
 
 - [x] Add the owner-supplied full church history, faithful English translation and four accompanying photos to Who We Are.
+
+- [x] Rename the church story page Our History and keep the previous address redirecting to it.
+- [x] Create the bilingual welcoming home page with supplied photos, image carousel and social footer; preserve the campaign at /campaign.
+- [x] Add the five owner-supplied weekly and monthly gatherings, translated into English; show only supplied times.
+- [x] Keep the photo-based welcome opening as confirmed by the owner.

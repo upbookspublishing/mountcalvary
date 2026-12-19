@@ -13,21 +13,22 @@ export default function SiteLayout() {
   const { lang, setLang, t } = useLanguage();
   const { pathname, hash } = useLocation();
   const [open, setOpen] = useState(false);
-  const home = pathname === '/';
+  const isCampaign = pathname === '/campaign';
 
   useEffect(() => { setOpen(false); if (!hash) window.scrollTo(0, 0); }, [pathname, hash]);
 
   const linkClass = ({ isActive }: { isActive: boolean }) =>
     `border-b-2 py-2 text-sm font-semibold uppercase transition-colors hover:text-foreground ${isActive ? 'border-primary text-foreground' : 'border-transparent text-muted-foreground'}`;
 
-  return <div className={`year-end flex min-h-screen flex-col bg-background text-foreground ${home ? 'pb-24 md:pb-0' : ''}`}>
+  return <div className={`year-end flex min-h-screen flex-col bg-background text-foreground ${isCampaign ? 'pb-24 md:pb-0' : ''}`}>
     <header className="border-b border-border bg-card">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-5 py-4">
         <Link to="/" className="flex min-w-0 items-center gap-3" aria-label={t('Mount Calvary COGIC — início', 'Mount Calvary COGIC — home')}>
           <img src={logo} alt="" className="h-12 w-12 shrink-0 object-contain"/>
           <span className="text-sm font-semibold sm:text-lg">Mount Calvary COGIC<span className="mt-1 block text-[10px] font-normal uppercase text-muted-foreground sm:text-xs">São Paulo, Brazil</span></span>
         </Link>
-        <nav className="hidden items-center gap-6 xl:flex" aria-label={t('Menu principal', 'Main menu')}>
+        <nav className="hidden items-center gap-4 xl:flex" aria-label={t('Menu principal', 'Main menu')}>
+          <NavLink to="/" end className={linkClass}>{t('Início', 'Home')}</NavLink>
           {navigation.map(item => <NavLink key={item.path} to={item.path} className={linkClass}>{item.label[lang]}</NavLink>)}
         </nav>
         <div className="flex items-center gap-2">
@@ -53,13 +54,13 @@ export default function SiteLayout() {
         <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3"><img src={logo} alt="" className="h-10 w-10"/><p className="text-sm">Mount Calvary COGIC<span className="block text-xs text-muted-foreground">São Paulo, Brazil • © 2026</span></p></div>
           <a href={`mailto:${campaign.email}`} className="break-all text-sm text-muted-foreground underline">{campaign.email}</a>
-          <div className="flex items-center gap-2 pr-16">
+          <div className="pr-16"><p className="mb-2 text-xs font-semibold uppercase tracking-widest text-muted-foreground">{t('Acompanhe nossa comunidade', 'Follow our community')}</p><p className="text-sm text-muted-foreground">@cogicmontecalvario</p><div className="mt-2 flex items-center gap-2">
             <Button asChild variant="ghost" size="icon"><a href={campaign.socials.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook"><Facebook/></a></Button>
             <Button asChild variant="ghost" size="icon"><a href={campaign.socials.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><Instagram/></a></Button>
-          </div>
+          </div></div>
         </div>
       </div>
     </footer>
-    {!home && <Button asChild variant="whatsapp" size="icon" className="fixed bottom-5 right-4 z-50 h-14 w-14 rounded-full shadow-xl"><a href={campaign.paymentLinks.whatsapp} target="_blank" rel="noopener noreferrer" aria-label={t('Falar pelo WhatsApp', 'Chat on WhatsApp')} title="WhatsApp"><WhatsAppIcon className="!h-7 !w-7"/></a></Button>}
+    {!isCampaign && <Button asChild variant="whatsapp" size="icon" className="fixed bottom-5 right-4 z-50 h-14 w-14 rounded-full shadow-xl"><a href={campaign.paymentLinks.whatsapp} target="_blank" rel="noopener noreferrer" aria-label={t('Falar pelo WhatsApp', 'Chat on WhatsApp')} title="WhatsApp"><WhatsAppIcon className="!h-7 !w-7"/></a></Button>}
   </div>;
 }

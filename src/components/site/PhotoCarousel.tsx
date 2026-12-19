@@ -4,7 +4,7 @@ import { ArrowLeft, ArrowRight, ImageIcon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { EmptySlot } from './PageParts';
 
-export type CarouselPhoto = { src: string; alt: string };
+export type CarouselPhoto = { src: string; alt: string; fit?: 'contain' | 'cover' };
 
 export default function PhotoCarousel({ photos, label, previousLabel, nextLabel, emptyLabel }: { photos: (CarouselPhoto | null)[]; label: string; previousLabel: string; nextLabel: string; emptyLabel: string }) {
   const [viewport, api] = useEmblaCarousel({ loop: true, align: 'start' });
@@ -21,7 +21,7 @@ export default function PhotoCarousel({ photos, label, previousLabel, nextLabel,
       <div className="-ml-4 flex touch-pan-y">
         {photos.map((photo, index) => <div key={index} className="min-w-0 flex-[0_0_88%] pl-4 sm:flex-[0_0_50%] lg:flex-[0_0_33.333%]">
           {photo
-            ? <img src={photo.src} alt={photo.alt} loading="lazy" draggable={false} className="aspect-[4/3] w-full rounded-lg object-cover"/>
+            ? <img src={photo.src} alt={photo.alt} loading="lazy" draggable={false} className={`aspect-[4/3] w-full rounded-lg bg-secondary ${photo.fit === 'contain' ? 'object-contain' : 'object-cover'}`}/>
             : <EmptySlot icon={ImageIcon} label={emptyLabel} className="aspect-[4/3]"/>}
         </div>)}
       </div>
