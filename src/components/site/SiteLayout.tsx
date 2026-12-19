@@ -4,7 +4,7 @@ import { Facebook, Instagram, Menu, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import WhatsAppIcon from '@/components/WhatsAppIcon';
 import { campaign } from '@/config/campaign';
-import { navigation } from '@/config/site';
+import { navigation, siteIdentity } from '@/config/site';
 import { useLanguage } from '@/hooks/useLanguage';
 import type { Language } from '@/components/year-end/Money';
 import logo from '@/assets/logo.png';
@@ -23,9 +23,9 @@ export default function SiteLayout() {
   return <div className={`year-end flex min-h-screen flex-col bg-background text-foreground ${isCampaign ? 'pb-24 md:pb-0' : ''}`}>
     <header className="border-b border-border bg-card">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-5 py-4">
-        <Link to="/" className="flex min-w-0 items-center gap-3" aria-label={t('Mount Calvary COGIC — início', 'Mount Calvary COGIC — home')}>
+        <Link to="/" className="flex min-w-0 items-center gap-3" aria-label={t('COGIC Monte Calvário — início', 'Mount Calvary COGIC — home')}>
           <img src={logo} alt="" className="h-12 w-12 shrink-0 object-contain"/>
-          <span className="text-sm font-semibold sm:text-lg">Mount Calvary COGIC<span className="mt-1 block text-[10px] font-normal uppercase text-muted-foreground sm:text-xs">São Paulo, Brazil</span></span>
+          <span className="text-sm font-semibold sm:text-lg">{siteIdentity.name[lang]}<span className="mt-1 block text-[10px] font-normal uppercase text-muted-foreground sm:text-xs">{siteIdentity.location[lang]}</span></span>
         </Link>
         <nav className="hidden items-center gap-4 xl:flex" aria-label={t('Menu principal', 'Main menu')}>
           <NavLink to="/" end className={linkClass}>{t('Início', 'Home')}</NavLink>
@@ -52,7 +52,7 @@ export default function SiteLayout() {
           {navigation.map(item => <Link key={item.path} to={item.path} className="text-muted-foreground hover:text-foreground">{item.label[lang]}</Link>)}
         </nav>
         <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-3"><img src={logo} alt="" className="h-10 w-10"/><p className="text-sm">Mount Calvary COGIC<span className="block text-xs text-muted-foreground">São Paulo, Brazil • © 2026</span></p></div>
+          <div className="flex items-center gap-3"><img src={logo} alt="" className="h-10 w-10"/><p className="text-sm">{siteIdentity.name[lang]}<span className="block text-xs text-muted-foreground">{siteIdentity.location[lang]} • © 2026</span></p></div>
           <a href={`mailto:${campaign.email}`} className="break-all text-sm text-muted-foreground underline">{campaign.email}</a>
           <div className="pr-16"><p className="mb-2 text-xs font-semibold uppercase tracking-widest text-muted-foreground">{t('Acompanhe nossa comunidade', 'Follow our community')}</p><p className="text-sm text-muted-foreground">@cogicmontecalvario</p><div className="mt-2 flex items-center gap-2">
             <Button asChild variant="ghost" size="icon"><a href={campaign.socials.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook"><Facebook/></a></Button>

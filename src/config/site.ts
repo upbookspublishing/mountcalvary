@@ -36,6 +36,11 @@ import leadershipPhoto8 from '@/assets/leadership-school-0642.jpg.asset.json';
 
 type Text = Record<Language, string>;
 
+export const siteIdentity = {
+  name: { PT: 'COGIC Monte Calvário', EN: 'Mount Calvary COGIC' },
+  location: { PT: 'São Paulo, Brasil', EN: 'São Paulo, Brazil' },
+};
+
 // Menu order is the owner's; every path needs a matching <Route> in src/App.tsx.
 export const navigation: { path: string; label: Text }[] = [
   { path: '/our-history', label: { PT: 'Nossa História', EN: 'Our History' } },

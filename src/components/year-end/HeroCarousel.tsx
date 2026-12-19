@@ -11,10 +11,10 @@ import type { Language } from './Money';
 // An absolute Lovable asset origin also serves these images on Netlify.
 const assetUrl = (url: string) => new URL(url, 'https://mountcalvary.lovable.app').href;
 const slides = [
-  { src: building, pt: 'Prédio da Mount Calvary em São Paulo', en: 'Mount Calvary building in São Paulo' },
-  { src: assetUrl(worship.url), pt: 'Equipe de louvor da Mount Calvary', en: 'Mount Calvary worship team' },
+  { src: building, pt: 'Prédio da Monte Calvário em São Paulo', en: 'Mount Calvary building in São Paulo' },
+  { src: assetUrl(worship.url), pt: 'Equipe de louvor da Monte Calvário', en: 'Mount Calvary worship team' },
   { src: assetUrl(congregation.url), pt: 'Comunidade reunida em adoração', en: 'Congregation gathered in worship' },
-  { src: assetUrl(community.url), pt: 'Equipe da Mount Calvary em ação missionária', en: 'Mount Calvary team on mission outreach' },
+  { src: assetUrl(community.url), pt: 'Equipe da Monte Calvário em ação missionária', en: 'Mount Calvary team on mission outreach' },
 ];
 
 export default function HeroCarousel({ lang }: { lang: Language }) {
@@ -49,7 +49,7 @@ export default function HeroCarousel({ lang }: { lang: Language }) {
 
   const select = (index: number) => { setPaused(true); api?.scrollTo(index, reducedMotion); };
   return <>
-    <div ref={viewport} className="absolute inset-0 overflow-hidden" role="region" aria-roledescription="carousel" aria-label={t('Fotos da Mount Calvary', 'Mount Calvary photos')}>
+    <div ref={viewport} className="absolute inset-0 overflow-hidden" role="region" aria-roledescription="carousel" aria-label={t('Fotos da Monte Calvário', 'Mount Calvary photos')}>
       <div className="flex h-full touch-pan-y">
         {slides.map((slide, index) => <div key={slide.src} className="relative h-full min-w-0 flex-[0_0_100%]" aria-hidden={active !== index}>
           <img src={slide.src} alt={lang === 'PT' ? slide.pt : slide.en} className="h-full w-full object-cover object-center" draggable={false} />

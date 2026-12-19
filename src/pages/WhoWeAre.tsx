@@ -13,7 +13,7 @@ export default function WhoWeAre() {
     [t('Enviar', 'Send'), t('Um lugar para impactar nossa cidade e as nações.', 'A place to impact our city and the nations.')],
   ];
   return <main>
-    <PageHero kicker={t('Nossa história', 'Our history')} title={churchStoryHeading[lang]} lead={t('Mount Calvary Church of God in Christ — São Paulo, Brasil.', 'Mount Calvary Church of God in Christ — São Paulo, Brazil.')}/>
+    <PageHero kicker={t('Nossa história', 'Our history')} title={churchStoryHeading[lang]} lead={t('Igreja de Deus em Cristo Monte Calvário — São Paulo, Brasil.', 'Mount Calvary Church of God in Christ — São Paulo, Brazil.')}/>
     <section className="px-5 py-14 md:py-20">
       <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[1.6fr_1fr] lg:items-start lg:gap-16">
         <article>

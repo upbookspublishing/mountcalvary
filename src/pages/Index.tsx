@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import HeroCarousel from '@/components/year-end/HeroCarousel';
 import PhotoCarousel from '@/components/site/PhotoCarousel';
 import { SectionHeading } from '@/components/site/PageParts';
-import { churchEvents, homePhotos } from '@/config/site';
+import { churchEvents, homePhotos, siteIdentity } from '@/config/site';
 import { campaign, currencyForLanguage, formatMoney } from '@/config/campaign';
 import { useLanguage } from '@/hooks/useLanguage';
 import { useExchangeRate } from '@/hooks/useExchangeRate';
@@ -14,7 +14,7 @@ import { Money } from '@/components/year-end/Money';
 export default function Index() {
   const { lang, t } = useLanguage();
   const { rate, live, loading } = useExchangeRate();
-  useEffect(() => { document.title = t('Bem-vindo à Monte Calvário', 'Welcome to Mount Calvary') + ' | Mount Calvary COGIC'; }, [t]);
+  useEffect(() => { document.title = t('Bem-vindo à Monte Calvário', 'Welcome to Mount Calvary') + ` | ${siteIdentity.name[lang]}`; }, [t, lang]);
   return <main>
     <section aria-labelledby="welcome-title" className="relative isolate overflow-hidden bg-secondary text-secondary-foreground">
       <HeroCarousel lang={lang}/>

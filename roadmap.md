@@ -33,3 +33,5 @@
 - [x] Add the full supplied pastor biography, faithful English translation and all five official photos to Nosso Pastor.
 
 - [x] Add the complete Leadership School description, faithful English translation, twelve-mountain methodology and nine supplied photos.
+
+- [x] Review all active pages for Portuguese church identity: Monte Calvário and São Paulo, Brasil in header/footer, headings, browser titles, photo descriptions and campaign text; retain English names on English pages.

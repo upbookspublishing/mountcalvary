@@ -9,7 +9,7 @@ export default function Partner() {
   const { lang, t } = useLanguage();
   const { rate, live, loading } = useExchangeRate();
   return <main>
-    <PageHero kicker={t('Seja um parceiro', 'Become a partner')} title={t('Como contribuir com a Mount Calvary.', 'How to give to Mount Calvary.')} lead={t('Veja abaixo as formas oficiais de contribuir e fale com nossa equipe de parcerias.', 'See the official ways to give below and get in touch with our partnerships team.')}/>
+    <PageHero kicker={t('Seja um parceiro', 'Become a partner')} title={t('Como contribuir com a Monte Calvário.', 'How to give to Mount Calvary.')} lead={t('Veja abaixo as formas oficiais de contribuir e fale com nossa equipe de parcerias.', 'See the official ways to give below and get in touch with our partnerships team.')}/>
     <section aria-labelledby="partner-goal-title" className="bg-background px-5 py-10 md:py-14">
       <div className="mx-auto max-w-6xl">
         <article className="rounded-lg border border-primary/40 bg-secondary p-6 text-secondary-foreground sm:p-8">

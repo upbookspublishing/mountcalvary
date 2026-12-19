@@ -18,19 +18,19 @@ export default function Media() {
   const { lang, t } = useLanguage();
   // Ten spaces; null stays open until the photo is supplied.
   const photos: (CarouselPhoto | null)[] = [
-    { src: assetUrl(worship.url), alt: t('Equipe de louvor da Mount Calvary', 'Mount Calvary worship team') },
+    { src: assetUrl(worship.url), alt: t('Equipe de louvor da Monte Calvário', 'Mount Calvary worship team') },
     { src: assetUrl(congregation.url), alt: t('Comunidade reunida em adoração', 'Congregation gathered in worship') },
-    { src: assetUrl(community.url), alt: t('Equipe da Mount Calvary em ação missionária', 'Mount Calvary team on mission outreach') },
+    { src: assetUrl(community.url), alt: t('Equipe da Monte Calvário em ação missionária', 'Mount Calvary team on mission outreach') },
     { src: assetUrl(service.url), alt: t('Voluntários organizando doações de roupas', 'Volunteers organizing clothing donations') },
     { src: assetUrl(evangelism.url), alt: t('Ação de evangelismo', 'Evangelism outreach') },
     { src: assetUrl(gathering.url), alt: t('Congregação reunida no auditório', 'Congregation gathered in the auditorium') },
-    { src: building, alt: t('Prédio da Mount Calvary em São Paulo', 'Mount Calvary building in São Paulo') },
-    { src: leaders, alt: 'Bishop Eneas Francisco & Missionary Evangelist Vand Pires' },
+    { src: building, alt: t('Prédio da Monte Calvário em São Paulo', 'Mount Calvary building in São Paulo') },
+    { src: leaders, alt: t('Bispo Eneas Francisco e Missionária Evangelista Vand Pires', 'Bishop Eneas Francisco & Missionary Evangelist Vand Pires') },
     null,
     null,
   ];
   return <main>
-    <PageHero kicker={t('Mídia', 'Media')} title={t('Assista e veja a Mount Calvary em movimento.', 'Watch and see Mount Calvary in motion.')} lead={t('Vídeos e fotos do ministério em São Paulo.', 'Videos and photos from the ministry in São Paulo.')}/>
+    <PageHero kicker={t('Mídia', 'Media')} title={t('Assista e veja a Monte Calvário em movimento.', 'Watch and see Mount Calvary in motion.')} lead={t('Vídeos e fotos do ministério em São Paulo.', 'Videos and photos from the ministry in São Paulo.')}/>
     <section className="px-5 py-14 md:py-20">
       <div className="mx-auto max-w-6xl">
         <SectionHeading kicker={t('Vídeos', 'Videos')} title={t('Mensagens e momentos.', 'Messages and moments.')}/>

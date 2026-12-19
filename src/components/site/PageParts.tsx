@@ -2,10 +2,13 @@ import { useEffect, type ReactNode } from 'react';
 import type { LucideIcon } from 'lucide-react';
 import { PlayCircle } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { youtubeEmbedUrl } from '@/config/site';
+import { youtubeEmbedUrl, siteIdentity } from '@/config/site';
+
+import { useLanguage } from '@/hooks/useLanguage';
 
 export function PageHero({ kicker, title, lead }: { kicker: string; title: string; lead?: string }) {
-  useEffect(() => { document.title = `${title} | Mount Calvary COGIC`; }, [title]);
+  const { lang } = useLanguage();
+  useEffect(() => { document.title = `${title} | ${siteIdentity.name[lang]}`; }, [title, lang]);
   return <section className="bg-secondary text-secondary-foreground">
     <div className="mx-auto max-w-6xl px-5 py-14 md:py-20">
       <p className="campaign-kicker uppercase">{kicker}</p>
