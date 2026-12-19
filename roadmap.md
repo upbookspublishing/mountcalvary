@@ -4,7 +4,7 @@
 - [ ] Configure remaining card, wallets and ACH destinations (blocked: verified payment links).
 - [ ] Add verified testimonials and social metrics (blocked: confirmation).
 - [ ] Set building social-preview image (blocked: approved public HTTPS image URL).
-- [x] Align the hero and central December 2026 goals at BRL 225,000, with building price at BRL 4,000,000 and paid amount at BRL 690,000.
+- [x] Align the hero and central December 2026 goals at BRL 79,000, preserving the current presentation and exchange-rate conversion to USD; keep building price at BRL 4,000,000 and paid amount at BRL 690,000.
 - [x] Add floating official WhatsApp and Facebook link.
 - [x] Use approved video in both PT and EN versions (same video for now).
 - [x] Add official Instagram link.

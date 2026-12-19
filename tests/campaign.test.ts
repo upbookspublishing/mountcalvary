@@ -12,17 +12,21 @@ describe('campaign amounts', () => {
   test('final building price is BRL 4000000', () => { assert.equal(campaign.baseCurrency, 'BRL'); assert.equal(campaign.totalBuildingGoal, 4000000); });
   test('already paid is BRL 690000', () => { assert.equal(campaign.baseCurrency, 'BRL'); assert.equal(campaign.alreadyPaidAmount, 690000); });
   test('building progress is calculated as 17.25 percent', () => assert.equal(progressPercent(campaign.alreadyPaidAmount, campaign.totalBuildingGoal), 17.25));
-  test('December 31 2026 goal is BRL 225000', () => { assert.equal(campaign.yearEndSprintGoal, 225000); assert.equal(campaign.yearEndCurrency, 'BRL'); });
-  test('crucial hero goal matches the central BRL 225000 goal', () => { assert.equal(campaign.crucialYearEndGoal, campaign.yearEndSprintGoal); assert.equal(campaign.crucialYearEndGoal, 225000); assert.equal(campaign.yearEndCurrency, 'BRL'); });
+  test('December 31 2026 goal is BRL 79000', () => { assert.equal(campaign.yearEndSprintGoal, 79000); assert.equal(campaign.yearEndCurrency, 'BRL'); });
+  test('crucial hero goal matches the central BRL 79000 goal', () => { assert.equal(campaign.crucialYearEndGoal, campaign.yearEndSprintGoal); assert.equal(campaign.crucialYearEndGoal, 79000); assert.equal(campaign.yearEndCurrency, 'BRL'); });
   test('English TLCC PayPal destination is approved', () => assert.equal(paypalLinkForLanguage('EN'), 'https://www.paypal.com/donate/?hosted_button_id=BJ3698FDHT8ZG'));
   test('Portuguese must not offer the TLCC PayPal destination', () => assert.equal(paypalLinkForLanguage('PT'), ''));
   test('English converts all four amounts from BRL to USD', () => {
     for (const [amount, source, expected] of [
       [campaign.totalBuildingGoal, campaign.baseCurrency, 4000000 / 5.69],
       [campaign.alreadyPaidAmount, campaign.baseCurrency, 690000 / 5.69],
-      [campaign.yearEndSprintGoal, campaign.yearEndCurrency, 225000 / 5.69],
-      [campaign.crucialYearEndGoal, campaign.yearEndCurrency, 225000 / 5.69],
+      [campaign.yearEndSprintGoal, campaign.yearEndCurrency, 79000 / 5.69],
+      [campaign.crucialYearEndGoal, campaign.yearEndCurrency, 79000 / 5.69],
     ] as const) assert.ok(Math.abs(convertAmount(amount, source, 'USD', 5.69) - expected) < 0.001);
+  });
+  test('English 2026 goal follows the supplied exchange rate rather than a fixed USD goal', () => {
+    assert.equal(convertAmount(campaign.yearEndSprintGoal, campaign.yearEndCurrency, 'USD', 5), 15800);
+    assert.equal(convertAmount(campaign.yearEndSprintGoal, campaign.yearEndCurrency, 'USD', 4), 19750);
   });
   test('Portuguese highlights BRL', () => assert.equal(currencyForLanguage('PT'), 'BRL'));
   test('English highlights USD', () => assert.equal(currencyForLanguage('EN'), 'USD'));
