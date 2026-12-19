@@ -19,8 +19,22 @@ export const navigation: { path: string; label: Text }[] = [
 
 // Paste a YouTube link or video ID in a slot; an empty slot shows "coming soon".
 export const mediaVideos: Record<Language, string[]> = {
-  PT: ['https://youtu.be/HsdcqlBABCU', '', '', '', '', ''],
-  EN: ['https://youtu.be/HsdcqlBABCU', '', '', '', '', ''],
+  PT: [
+    'https://www.youtube.com/watch?v=NzOTx8RiZUQ',
+    'https://www.youtube.com/watch?v=_0pI_ZyaWxI',
+    'https://www.youtube.com/watch?v=miN8gHout8o',
+    'https://www.youtube.com/watch?v=3lBID7awCNE',
+    'https://www.youtube.com/watch?v=OIXo2cslwkY',
+    'https://www.youtube.com/watch?v=RElbWlL3X5U',
+  ],
+  EN: [
+    'https://youtu.be/HsdcqlBABCU',
+    'https://www.youtube.com/watch?v=BCIfPITbPfc&t=1829s',
+    'https://youtu.be/sAzkZSMpetQ',
+    'https://www.youtube.com/watch?v=kP3zyv6SYag',
+    'https://www.youtube.com/watch?v=Ye8peYNtxMg',
+    'https://www.youtube.com/watch?v=c8RLVx0MkIM',
+  ],
 };
 
 // Portuguese and English use different videos on the pastor's page.
