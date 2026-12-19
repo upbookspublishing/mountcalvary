@@ -24,6 +24,16 @@ import magazineCover from '@/assets/revista-monte-calvario-2025.png.asset.json';
 import gotasNews from '@/assets/gotas-de-refrigerio.png.asset.json';
 import schoolNews from '@/assets/escola-lideranca-inscricoes.png.asset.json';
 
+import leadershipPhoto0 from '@/assets/leadership-school-0704.jpg.asset.json';
+import leadershipPhoto1 from '@/assets/leadership-school-0677.jpg.asset.json';
+import leadershipPhoto2 from '@/assets/leadership-school-0666.jpg.asset.json';
+import leadershipPhoto3 from '@/assets/leadership-school-0665.jpg.asset.json';
+import leadershipPhoto4 from '@/assets/leadership-school-0663.jpg.asset.json';
+import leadershipPhoto5 from '@/assets/leadership-school-0655.jpg.asset.json';
+import leadershipPhoto6 from '@/assets/leadership-school-0651.jpg.asset.json';
+import leadershipPhoto7 from '@/assets/leadership-school-0644.jpg.asset.json';
+import leadershipPhoto8 from '@/assets/leadership-school-0642.jpg.asset.json';
+
 type Text = Record<Language, string>;
 
 // Menu order is the owner's; every path needs a matching <Route> in src/App.tsx.
@@ -142,9 +152,310 @@ export const churchStoryPhotos: { src: string; caption: Text }[] = [
 ];
 
 export const leadershipSchool = {
-  name: 'Mount Calvary School of Leadership',
-  photoUrls: ['', '', ''],
-  methodology: { PT: [] as { title: string; text: string }[], EN: [] as { title: string; text: string }[] },
+  "name": {
+    "PT": "Escola de Liderança Monte Calvário",
+    "EN": "Mount Calvary School of Leadership"
+  },
+  "tagline": {
+    "PT": "MC 3:13 — Chamados para o Monte. Preparados para Liderar. Enviados para Transformar.",
+    "EN": "MC 3:13 — Called to the Mountain. Prepared to Lead. Sent to Transform."
+  },
+  "description": {
+    "PT": {
+      "intro": [
+        "A Escola de Liderança Monte Calvário é um projeto de formação, capacitação e desenvolvimento de líderes fundamentado nos princípios bíblicos e inspirado nas experiências e nos ensinamentos encontrados nos montes das Escrituras Sagradas.",
+        "Mais do que uma escola de formação ministerial, é uma iniciativa que busca preparar pessoas para exercerem uma liderança relevante, íntegra, responsável e transformadora, tanto no ambiente eclesiástico quanto na família, na sociedade, no empreendedorismo e nas diferentes esferas de influência.",
+        "Sua metodologia é estruturada em uma jornada de aprendizado composta por uma aula introdutória sobre os fundamentos da liderança e doze experiências bíblicas representadas por montes. Cada monte apresenta uma dimensão essencial da formação de um líder, abordando princípios, desafios, decisões e experiências que contribuem para o desenvolvimento de uma liderança saudável e comprometida com os valores do Reino de Deus."
+      ],
+      "introductoryLesson": {
+        "title": "Aula 1 — Introdução à Liderança",
+        "text": "Uma abordagem sobre os fundamentos da liderança, sua origem, propósito, responsabilidades e desafios. O aluno será conduzido a compreender que liderar vai além de ocupar uma posição: significa assumir responsabilidades, influenciar pessoas e servir a um propósito."
+      },
+      "methodology": [
+        {
+          "title": "Monte 01 — ARARATE | RECOMEÇO",
+          "text": "Recomeços, reconstrução e liderança depois da tempestade."
+        },
+        {
+          "title": "Monte 02 — MORIÁ | ENTREGA",
+          "text": "Fé, obediência e as decisões que custam algo ao líder."
+        },
+        {
+          "title": "Monte 03 — SINAI | VALORES",
+          "text": "Princípios, alianças e a cultura que sustentam uma comunidade."
+        },
+        {
+          "title": "Monte 04 — HOREBE | CHAMADO",
+          "text": "O encontro que revela identidade, missão e responsabilidade."
+        },
+        {
+          "title": "Monte 05 — NEBO | SUCESSÃO",
+          "text": "Visão de longo prazo e a arte de preparar quem continuará."
+        },
+        {
+          "title": "Monte 06 — GERIZIM E EBAL | ESCOLHAS",
+          "text": "Consequências, responsabilidade e liderança diante de decisões."
+        },
+        {
+          "title": "Monte 07 — CARMELO | CORAGEM",
+          "text": "Confronto, convicção e posicionamento em tempos de pressão."
+        },
+        {
+          "title": "Monte 08 — SIÃO | GOVERNO",
+          "text": "Estrutura, gestão e a construção de um lugar para todos."
+        },
+        {
+          "title": "Monte 09 — BEM-AVENTURANÇAS | CARÁTER",
+          "text": "O caráter do líder que serve e influencia pelo exemplo."
+        },
+        {
+          "title": "Monte 10 — HERMOM | TRANSFORMAÇÃO",
+          "text": "Revelação, perspectiva e o retorno ao vale com propósito."
+        },
+        {
+          "title": "Monte 11 — OLIVEIRAS | RENÚNCIA",
+          "text": "Solidão da liderança, oração e decisões no momento decisivo."
+        },
+        {
+          "title": "Monte 12 — CALVÁRIO | SERVIÇO",
+          "text": "Amor sacrificial, liderança servidora e o envio para transformar."
+        }
+      ],
+      "sections": [
+        {
+          "title": "NOSSO PROPÓSITO",
+          "content": [
+            {
+              "text": "A Escola de Liderança Monte Calvário tem como propósito formar uma geração de líderes preparados para servir à Igreja, influenciar a sociedade e desenvolver seus respectivos campos de atuação com excelência e responsabilidade."
+            },
+            {
+              "text": "Entre seus principais objetivos estão:"
+            },
+            {
+              "bullets": [
+                "Formar líderes comprometidos com os valores do Reino de Deus.",
+                "Capacitar pastores, ministros, líderes de departamentos e servidores da igreja.",
+                "Desenvolver competências de liderança, administração, gestão de pessoas e tomada de decisões.",
+                "Preparar líderes para os desafios contemporâneos da Igreja e da sociedade.",
+                "Despertar vocações, fortalecer talentos e desenvolver novas lideranças.",
+                "Promover uma cultura de excelência, integridade, responsabilidade e serviço.",
+                "Desenvolver uma visão de liderança que alcance a família, os negócios, a comunidade e o ministério.",
+                "Preparar líderes para construir legados e desenvolver sucessores."
+              ]
+            },
+            {
+              "text": "Acreditamos que uma igreja saudável precisa formar continuamente novos líderes, pessoas capazes de ensinar, administrar, servir, empreender e influenciar positivamente sua geração."
+            }
+          ]
+        },
+        {
+          "title": "FORMATO E EXPANSÃO",
+          "content": [
+            {
+              "text": "Atualmente, a Escola de Liderança Monte Calvário funciona no formato presencial, proporcionando aos alunos uma experiência de aprendizado, comunhão, interação e acompanhamento direto."
+            },
+            {
+              "text": "Como parte de seu projeto de expansão, a escola também contará com uma modalidade online, permitindo alcançar alunos de outras cidades, estados e países."
+            },
+            {
+              "text": "A expansão digital possibilitará a formação de novas turmas, a disponibilização de conteúdos educacionais e a construção de uma plataforma permanente de desenvolvimento de líderes, ampliando o alcance da metodologia MC 3:13."
+            }
+          ]
+        },
+        {
+          "title": "SUSTENTABILIDADE E GERAÇÃO DE RENDA PARA A IGREJA",
+          "content": [
+            {
+              "text": "A Escola de Liderança Monte Calvário também integra uma visão estratégica de sustentabilidade institucional."
+            },
+            {
+              "text": "Além de sua missão espiritual e educacional, a escola tem como meta consolidar-se como uma unidade de geração de receitas para a Igreja Monte Calvário."
+            },
+            {
+              "text": "Por meio de matrículas, mensalidades, cursos, programas de formação, turmas especiais e conteúdos educacionais, a escola buscará desenvolver uma operação financeiramente sustentável, capaz de gerar recursos recorrentes para a instituição."
+            },
+            {
+              "text": "Os resultados financeiros da escola contribuirão para:"
+            },
+            {
+              "bullets": [
+                "Fortalecer a saúde financeira da Igreja Monte Calvário.",
+                "Apoiar a manutenção e o funcionamento da estrutura física da igreja.",
+                "Financiar atividades ministeriais, missionárias e sociais.",
+                "Investir na formação de novos líderes e servidores.",
+                "Ampliar os projetos e iniciativas institucionais.",
+                "Criar novas oportunidades de crescimento e expansão."
+              ]
+            },
+            {
+              "text": "Nossa visão é que a educação cristã também pode ser um instrumento de sustentabilidade para a Igreja. Ao formar pessoas, desenvolver competências e oferecer conhecimento de qualidade, a escola poderá cumprir sua missão educacional e, simultaneamente, contribuir para o fortalecimento econômico da instituição que a mantém."
+            }
+          ]
+        },
+        {
+          "title": "NOSSA VISÃO",
+          "content": [
+            {
+              "text": "Ser uma referência em formação de líderes cristãos, desenvolvendo uma metodologia bíblica própria, com alcance presencial e digital, capaz de preparar uma nova geração de líderes para servir à Igreja, transformar a sociedade e estabelecer os valores do Reino de Deus em todas as esferas da vida."
+            }
+          ]
+        }
+      ]
+    },
+    "EN": {
+      "intro": [
+        "The Mount Calvary School of Leadership is a leadership formation, training and development project grounded in biblical principles and inspired by the experiences and teachings found on the mountains of Scripture.",
+        "More than a school for ministerial training, it is an initiative that prepares people to exercise relevant, upright, responsible and transformative leadership in the church, the family, society, entrepreneurship and different spheres of influence.",
+        "Its methodology follows a learning journey consisting of an introductory lesson on the foundations of leadership and twelve biblical experiences represented by mountains. Each mountain presents an essential dimension of a leader’s formation, exploring principles, challenges, decisions and experiences that contribute to healthy leadership committed to the values of the Kingdom of God."
+      ],
+      "introductoryLesson": {
+        "title": "Lesson 1 — Introduction to Leadership",
+        "text": "An exploration of the foundations of leadership, its origin, purpose, responsibilities and challenges. Students will be guided to understand that leading goes beyond holding a position: it means taking responsibility, influencing people and serving a purpose."
+      },
+      "methodology": [
+        {
+          "title": "Mountain 01 — ARARAT | NEW BEGINNINGS",
+          "text": "New beginnings, rebuilding and leadership after the storm."
+        },
+        {
+          "title": "Mountain 02 — MORIAH | SURRENDER",
+          "text": "Faith, obedience and decisions that cost the leader something."
+        },
+        {
+          "title": "Mountain 03 — SINAI | VALUES",
+          "text": "Principles, covenants and the culture that sustains a community."
+        },
+        {
+          "title": "Mountain 04 — HOREB | CALLING",
+          "text": "The encounter that reveals identity, mission and responsibility."
+        },
+        {
+          "title": "Mountain 05 — NEBO | SUCCESSION",
+          "text": "Long-term vision and the art of preparing those who will carry on."
+        },
+        {
+          "title": "Mountain 06 — GERIZIM AND EBAL | CHOICES",
+          "text": "Consequences, responsibility and leadership in the face of decisions."
+        },
+        {
+          "title": "Mountain 07 — CARMEL | COURAGE",
+          "text": "Confrontation, conviction and taking a stand under pressure."
+        },
+        {
+          "title": "Mountain 08 — ZION | GOVERNANCE",
+          "text": "Structure, management and building a place for everyone."
+        },
+        {
+          "title": "Mountain 09 — BEATITUDES | CHARACTER",
+          "text": "The character of a leader who serves and influences by example."
+        },
+        {
+          "title": "Mountain 10 — HERMON | TRANSFORMATION",
+          "text": "Revelation, perspective and returning to the valley with purpose."
+        },
+        {
+          "title": "Mountain 11 — OLIVES | SELF-DENIAL",
+          "text": "The solitude of leadership, prayer and decisions at the decisive moment."
+        },
+        {
+          "title": "Mountain 12 — CALVARY | SERVICE",
+          "text": "Sacrificial love, servant leadership and being sent to transform."
+        }
+      ],
+      "sections": [
+        {
+          "title": "OUR PURPOSE",
+          "content": [
+            {
+              "text": "The Mount Calvary School of Leadership seeks to form a generation of leaders prepared to serve the Church, influence society and develop their respective fields of work with excellence and responsibility."
+            },
+            {
+              "text": "Its main objectives include:"
+            },
+            {
+              "bullets": [
+                "Form leaders committed to the values of the Kingdom of God.",
+                "Equip pastors, ministers, department leaders and church servants.",
+                "Develop skills in leadership, administration, people management and decision-making.",
+                "Prepare leaders for the contemporary challenges facing the Church and society.",
+                "Awaken callings, strengthen talents and develop new leaders.",
+                "Promote a culture of excellence, integrity, responsibility and service.",
+                "Develop a vision of leadership that reaches the family, business, community and ministry.",
+                "Prepare leaders to build legacies and develop successors."
+              ]
+            },
+            {
+              "text": "We believe that a healthy church must continually develop new leaders: people able to teach, administer, serve, undertake new ventures and positively influence their generation."
+            }
+          ]
+        },
+        {
+          "title": "FORMAT AND EXPANSION",
+          "content": [
+            {
+              "text": "The Mount Calvary School of Leadership currently operates in person, offering students an experience of learning, fellowship, interaction and direct guidance."
+            },
+            {
+              "text": "As part of its expansion project, the school will also offer an online option, reaching students in other cities, states and countries."
+            },
+            {
+              "text": "Digital expansion will enable new classes, the availability of educational content and the development of a permanent platform for leadership development, extending the reach of the MC 3:13 methodology."
+            }
+          ]
+        },
+        {
+          "title": "SUSTAINABILITY AND INCOME GENERATION FOR THE CHURCH",
+          "content": [
+            {
+              "text": "The Mount Calvary School of Leadership is also part of a strategic vision for institutional sustainability."
+            },
+            {
+              "text": "Alongside its spiritual and educational mission, the school aims to establish itself as a revenue-generating unit for Mount Calvary Church."
+            },
+            {
+              "text": "Through enrollment fees, monthly tuition, courses, training programs, special classes and educational content, the school will seek to develop a financially sustainable operation capable of generating recurring resources for the institution."
+            },
+            {
+              "text": "The school’s financial results will help to:"
+            },
+            {
+              "bullets": [
+                "Strengthen the financial health of Mount Calvary Church.",
+                "Support the maintenance and operation of the church’s physical facilities.",
+                "Fund ministry, missionary and social activities.",
+                "Invest in the development of new leaders and servants.",
+                "Expand institutional projects and initiatives.",
+                "Create new opportunities for growth and expansion."
+              ]
+            },
+            {
+              "text": "Our vision is that Christian education can also be an instrument of sustainability for the Church. By developing people and skills and offering quality knowledge, the school can fulfill its educational mission while contributing to the economic strength of the institution that sustains it."
+            }
+          ]
+        },
+        {
+          "title": "OUR VISION",
+          "content": [
+            {
+              "text": "To become a reference in Christian leadership formation, developing our own biblical methodology with in-person and digital reach, capable of preparing a new generation of leaders to serve the Church, transform society and establish the values of the Kingdom of God in every sphere of life."
+            }
+          ]
+        }
+      ]
+    }
+  }
+,
+  photos: [
+    { src: new URL(leadershipPhoto0.url, 'https://mountcalvary.lovable.app').href, caption: {"PT": "Participação e troca de experiências em sala de aula", "EN": "Participation and shared experiences in the classroom"} },
+    { src: new URL(leadershipPhoto1.url, 'https://mountcalvary.lovable.app').href, caption: {"PT": "Ensino e diálogo sobre liderança", "EN": "Teaching and discussion about leadership"} },
+    { src: new URL(leadershipPhoto2.url, 'https://mountcalvary.lovable.app').href, caption: {"PT": "Aluno com o material da metodologia MC 3:13", "EN": "Student with MC 3:13 methodology material"} },
+    { src: new URL(leadershipPhoto3.url, 'https://mountcalvary.lovable.app').href, caption: {"PT": "Anotações durante a aula", "EN": "Taking notes during class"} },
+    { src: new URL(leadershipPhoto4.url, 'https://mountcalvary.lovable.app').href, caption: {"PT": "Estudo bíblico na formação de líderes", "EN": "Bible study in leadership training"} },
+    { src: new URL(leadershipPhoto5.url, 'https://mountcalvary.lovable.app').href, caption: {"PT": "Aluna acompanhando o ensino", "EN": "Student listening to the teaching"} },
+    { src: new URL(leadershipPhoto6.url, 'https://mountcalvary.lovable.app').href, caption: {"PT": "Turma reunida para aprender", "EN": "Class gathered to learn"} },
+    { src: new URL(leadershipPhoto7.url, 'https://mountcalvary.lovable.app').href, caption: {"PT": "Atenção e reflexão durante a aula", "EN": "Attention and reflection during class"} },
+    { src: new URL(leadershipPhoto8.url, 'https://mountcalvary.lovable.app').href, caption: {"PT": "Formação presencial na Escola de Liderança", "EN": "In-person training at the School of Leadership"} }
+  ]
 };
 
 /** Turns a YouTube link (watch, youtu.be, shorts, embed) or bare ID into an embed URL; '' when it is not one. */
