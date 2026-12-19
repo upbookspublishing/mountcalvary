@@ -6,11 +6,14 @@ import HeroCarousel from '@/components/year-end/HeroCarousel';
 import PhotoCarousel from '@/components/site/PhotoCarousel';
 import { SectionHeading } from '@/components/site/PageParts';
 import { churchEvents, homePhotos } from '@/config/site';
-import { campaign } from '@/config/campaign';
+import { campaign, currencyForLanguage, formatMoney } from '@/config/campaign';
 import { useLanguage } from '@/hooks/useLanguage';
+import { useExchangeRate } from '@/hooks/useExchangeRate';
+import { Money } from '@/components/year-end/Money';
 
 export default function Index() {
   const { lang, t } = useLanguage();
+  const { rate, live, loading } = useExchangeRate();
   useEffect(() => { document.title = t('Bem-vindo à Monte Calvário', 'Welcome to Mount Calvary') + ' | Mount Calvary COGIC'; }, [t]);
   return <main>
     <section aria-labelledby="welcome-title" className="relative isolate overflow-hidden bg-secondary text-secondary-foreground">
@@ -19,6 +22,14 @@ export default function Index() {
       <div className="relative mx-auto flex min-h-[600px] max-w-6xl items-center px-5 pb-24 pt-16 md:min-h-[680px] md:py-28">
         <div className="max-w-2xl">
           <p className="eyebrow">{t('Bem-vindo à COGIC Monte Calvário', 'Welcome to Mount Calvary COGIC')}</p>
+          <div className="mt-5 rounded-lg border border-primary/50 bg-secondary/80 p-4 sm:p-5">
+            <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-primary">{t('Meta 31 de Dezembro 2026', 'December 31, 2026 Goal')}</p>
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <Money amount={campaign.yearEndSprintGoal} baseCurrency={campaign.yearEndCurrency} currency={currencyForLanguage(lang)} rate={rate}/>
+              <Button asChild><Link to="/partner">{t('Seja um parceiro', 'Become a partner')}<ArrowRight/></Link></Button>
+            </div>
+            <p role="status" className="mt-3 text-xs text-secondary-foreground/75">{loading ? t('Consultando cotação…', 'Checking exchange rate…') : live ? t('Cotação comercial atual', 'Current commercial exchange rate') : t('Cotação de referência (consulta indisponível)', 'Reference exchange rate (live rate unavailable)')} · 1 USD ≈ {formatMoney(rate, 'BRL', 2)}</p>
+          </div>
           <h1 id="welcome-title" className="mt-6 text-4xl leading-tight sm:text-5xl lg:text-6xl">{t('Uma comunidade de fé.', 'A community of faith.')}<span className="mt-2 block text-primary">{t('Um lugar para pertencer.', 'A place to belong.')}</span></h1>
           <p className="mt-6 max-w-lg text-lg leading-8 text-secondary-foreground/85">{t('Em São Paulo, uma igreja que adora a Deus, fortalece famílias e caminha junto para servir nossa cidade e as nações.', 'In São Paulo, a church worshiping God, strengthening families, and walking together to serve our city and the nations.')}</p>
           <div className="mt-8 flex flex-wrap gap-3">

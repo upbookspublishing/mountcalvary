@@ -6,6 +6,7 @@
 - [ ] Set building social-preview image (blocked: approved public HTTPS image URL).
 - [x] Align the hero and central December 2026 goals at BRL 79,000, preserving the current presentation and exchange-rate conversion to USD; keep building price at BRL 4,000,000 and paid amount at BRL 690,000.
 - [x] Show the same December 2026 goal above the giving options on Become a Partner, highlighting BRL in Portuguese and converted USD in English with the exchange-rate status.
+- [x] Show the financial goal in the welcome home opening and the verified overall building progress bar above the giving options on Become a Partner.
 - [x] Add floating official WhatsApp and Facebook link.
 - [x] Use approved video in both PT and EN versions (same video for now).
 - [x] Add official Instagram link.
