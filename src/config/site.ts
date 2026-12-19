@@ -20,6 +20,9 @@ import pastorCouple from '@/assets/pastor-eneas-vand.jpeg.asset.json';
 import pastorBooks from '@/assets/pastor-eneas-books.jpg.asset.json';
 import pastorMinistry from '@/assets/pastor-eneas-ministry.jpg.asset.json';
 import pastorPreaching from '@/assets/pastor-eneas-preaching.jpg.asset.json';
+import magazineCover from '@/assets/revista-monte-calvario-2025.png.asset.json';
+import gotasNews from '@/assets/gotas-de-refrigerio.png.asset.json';
+import schoolNews from '@/assets/escola-lideranca-inscricoes.png.asset.json';
 
 type Text = Record<Language, string>;
 
@@ -93,11 +96,15 @@ export const pastor = {
   ],
 };
 
-export const magazine = { title: 'Legacy Ministry Magazine', url: '' };
+export const magazine = { title: 'Revista Monte Calvário', url: 'https://drive.google.com/file/d/1-jzwRTpll7YqY8pAg1n1cyuWR7k7vY9B/view?usp=sharing', cover: new URL(magazineCover.url, 'https://mountcalvary.lovable.app').href };
 
-export type NewsItem = { month: Text; title: Text; text: Text };
+export type NewsItem = { month: Text; title: Text; text: Text; image?: string };
 // Four monthly sections; null keeps the space open until the news is supplied.
-export const monthlyNews: (NewsItem | null)[] = [null, null, null, null];
+export const monthlyNews: (NewsItem | null)[] = [
+  { month: { PT: 'Mensagens de fé', EN: 'Messages of faith' }, title: { PT: 'Conheça o canal Gotas de Refrigério', EN: 'Discover the Gotas de Refrigério channel' }, text: { PT: 'Um projeto da Missionária Vand Pires no YouTube, com mensagens diárias para mulheres.', EN: 'A YouTube project by Missionary Vand Pires, sharing daily messages for women.' }, image: new URL(gotasNews.url, 'https://mountcalvary.lovable.app').href },
+  { month: { PT: 'Escola de Liderança', EN: 'Leadership School' }, title: { PT: 'Inscrições começam em janeiro', EN: 'Registration opens in January' }, text: { PT: 'As aulas da Escola de Liderança Monte Calvário começam em fevereiro. Desenvolva sua fé, caráter e habilidades de liderança para servir com propósito e impacto.', EN: 'Classes at Mount Calvary School of Leadership begin in February. Develop your faith, character and leadership skills to serve with purpose and impact.' }, image: new URL(schoolNews.url, 'https://mountcalvary.lovable.app').href },
+  null, null,
+];
 
 export const churchStory: Record<Language, string[]> = {
   "PT": [
