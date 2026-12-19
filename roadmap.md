@@ -18,7 +18,7 @@
 - [x] Use only the English-only official TLCC PayPal donation link and QR Code, remove the legacy Mount Calvary PayPal QR, and align the English tax statement and FAQ.
 - [ ] Add the official TLCC Givelify campaign donation link (blocked: Givelify availability and owner-supplied URL).
 - [x] Add the six-page menu (Who We Are, Media, Become a Partner, Our Pastor, News, Leadership School) with shared header and footer.
-- [ ] Fill the reserved spaces on the new pages (blocked: owner content — Bishop's photo and biography, 3 pastor videos per language, 5 more media videos, 2 more photos, magazine link, monthly news, school photos and methodology).
+- [ ] Fill the reserved spaces on the new pages (blocked: owner content — 3 pastor videos per language, magazine link, monthly news, school photos and methodology).
 
 - [x] Add the owner-supplied full church history, faithful English translation and four accompanying photos to Who We Are.
 
@@ -26,3 +26,5 @@
 - [x] Create the bilingual welcoming home page with supplied photos, image carousel and social footer; preserve the campaign at /campaign.
 - [x] Add the five owner-supplied weekly and monthly gatherings, translated into English; show only supplied times.
 - [x] Keep the photo-based welcome opening as confirmed by the owner.
+
+- [x] Add the full supplied pastor biography, faithful English translation and all five official photos to Nosso Pastor.

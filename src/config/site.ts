@@ -15,6 +15,12 @@ import welcomePhoto7 from '@/assets/welcome-preaching.jpeg.asset.json';
 import welcomePhoto8 from '@/assets/welcome-praise-moments.jpeg.asset.json';
 import welcomePhoto9 from '@/assets/welcome-congregation-praise.jpeg.asset.json';
 
+import pastorHeadshot from '@/assets/pastor-eneas-headshot.jpg.asset.json';
+import pastorCouple from '@/assets/pastor-eneas-vand.jpeg.asset.json';
+import pastorBooks from '@/assets/pastor-eneas-books.jpg.asset.json';
+import pastorMinistry from '@/assets/pastor-eneas-ministry.jpg.asset.json';
+import pastorPreaching from '@/assets/pastor-eneas-preaching.jpg.asset.json';
+
 type Text = Record<Language, string>;
 
 // Menu order is the owner's; every path needs a matching <Route> in src/App.tsx.
@@ -55,8 +61,36 @@ export const pastorVideos: Record<Language, string[]> = {
 
 export const pastor = {
   name: 'Bishop Eneas Francisco',
-  photoUrl: '',
-  biography: { PT: [] as string[], EN: [] as string[] },
+  localizedName: { PT: 'Bispo Eneas Francisco', EN: 'Bishop Eneas Francisco' },
+  photoUrl: new URL(pastorHeadshot.url, 'https://mountcalvary.lovable.app').href,
+  couplePhotoUrl: new URL(pastorCouple.url, 'https://mountcalvary.lovable.app').href,
+  biography: {
+    "PT": [
+        "Eneas Francisco é pastor, bispo, empreendedor, escritor e executivo, com uma trajetória marcada pela dedicação à liderança cristã, à formação de pessoas e ao desenvolvimento de projetos ministeriais e empresariais. Com mais de 23 anos de experiência no ministério pastoral, foi ordenado ao ministério em 3 de agosto de 2003 pelo saudoso Bispo Samuel Moore. Ao longo de sua caminhada, consolidou uma atuação voltada à formação de líderes, ao fortalecimento da Igreja e à expansão do Reino de Deus.",
+        "É Pastor Sênior da Igreja de Deus em Cristo Monte Calvário, em São Paulo, Brasil, e Bispo Auxiliar da Primeira Jurisdição da Igreja de Deus em Cristo no Brasil. Em janeiro de 2025, foi consagrado ao episcopado pelo Bispo J. D. Sheard. Sua atuação ministerial envolve liderança eclesiástica, ensino bíblico, desenvolvimento de projetos de discipulado e capacitação de pastores, líderes e empreendedores cristãos.",
+        "Sua experiência ministerial possui dimensão internacional, tendo pregado e ministrado a Palavra de Deus em diferentes nações, incluindo Nigéria, África do Sul, Quênia, Moçambique, Chile, Estados Unidos da América e Emirados Árabes Unidos. Essas experiências internacionais contribuíram para ampliar sua perspectiva sobre a Igreja global e fortalecer seu compromisso com a comunhão entre lideranças cristãs de diferentes culturas e nações.",
+        "Além de sua atuação como pregador e líder eclesiástico, Eneas Francisco também se destaca pelo trabalho como intérprete, tendo realizado interpretação consecutiva e facilitado a comunicação entre mais de 200 pregadores de língua inglesa e o público de língua portuguesa. Por meio desse serviço, tem contribuído para que ministros e pregadores internacionais possam compartilhar suas mensagens e ministrar a Palavra de Deus à Igreja brasileira, promovendo conexões, intercâmbio ministerial e integração entre lideranças cristãs de diferentes nações.",
+        "No campo empresarial, é fundador e CEO da UPBooks Publishing, uma iniciativa editorial com atuação no Brasil e nos Estados Unidos, dedicada à publicação, produção e distribuição de livros. Com mais de uma década de experiência no mercado editorial, tem contribuído para transformar ideias e manuscritos em projetos literários, atendendo centenas de autores e desenvolvendo iniciativas de incentivo à leitura, à produção intelectual e à formação de novos escritores.",
+        "Sua visão empreendedora está profundamente conectada à sua compreensão da liderança e dos princípios do Reino de Deus. Por meio de projetos de educação, comunicação, publicação e desenvolvimento de negócios, busca construir pontes entre fé, conhecimento, liderança e transformação social.",
+        "Ao lado de sua esposa, a Missionária Vand Pires, participa de iniciativas ministeriais, editoriais e educacionais que alcançam diferentes públicos, especialmente por meio da produção de conteúdo cristão, literatura devocional e projetos de formação.",
+        "Sua trajetória representa a convergência entre ministério, empreendedorismo e produção intelectual, com o propósito de desenvolver pessoas, fortalecer instituições e construir um legado que ultrapasse gerações."
+    ],
+    "EN": [
+        "Eneas Francisco is a pastor, bishop, entrepreneur, author, and executive whose journey has been shaped by a dedication to Christian leadership, developing people, and advancing ministry and business projects. With more than 23 years of experience in pastoral ministry, he was ordained on August 3, 2003, by the late Bishop Samuel Moore. Throughout his journey, he has built a ministry focused on developing leaders, strengthening the Church, and expanding the Kingdom of God.",
+        "He is the Senior Pastor of Mount Calvary Church of God in Christ in São Paulo, Brazil, and an Auxiliary Bishop of the First Jurisdiction of the Church of God in Christ in Brazil. In January 2025, he was consecrated to the episcopacy by Bishop J. D. Sheard. His ministry encompasses church leadership, biblical teaching, the development of discipleship projects, and equipping pastors, leaders, and Christian entrepreneurs.",
+        "His ministry experience has an international reach, having preached and ministered the Word of God in various nations, including Nigeria, South Africa, Kenya, Mozambique, Chile, the United States of America, and the United Arab Emirates. These international experiences have broadened his perspective on the global Church and strengthened his commitment to fellowship among Christian leaders from different cultures and nations.",
+        "In addition to his work as a preacher and church leader, Eneas Francisco is also known for his work as an interpreter, having provided consecutive interpretation and facilitated communication between more than 200 English-speaking preachers and Portuguese-speaking audiences. Through this service, he has helped international ministers and preachers share their messages and minister the Word of God to the Brazilian Church, fostering connections, ministry exchange, and collaboration among Christian leaders from different nations.",
+        "In business, he is the founder and CEO of UPBooks Publishing, a publishing initiative operating in Brazil and the United States, dedicated to publishing, producing, and distributing books. With more than a decade of experience in the publishing industry, he has helped turn ideas and manuscripts into literary projects, serving hundreds of authors and developing initiatives that encourage reading, intellectual work, and the development of new writers.",
+        "His entrepreneurial vision is deeply connected to his understanding of leadership and the principles of the Kingdom of God. Through projects in education, communication, publishing, and business development, he seeks to build bridges between faith, knowledge, leadership, and social transformation.",
+        "Alongside his wife, Missionary Vand Pires, he takes part in ministry, publishing, and educational initiatives that reach diverse audiences, especially through Christian content, devotional literature, and training projects.",
+        "His journey represents the convergence of ministry, entrepreneurship, and intellectual work, with the purpose of developing people, strengthening institutions, and building a legacy that spans generations."
+    ]
+},
+  photos: [
+    { src: new URL(pastorBooks.url, 'https://mountcalvary.lovable.app').href, caption: { PT: 'Bispo Eneas Francisco com o livro Guiado por Deus', EN: 'Bishop Eneas Francisco with his book Guiado por Deus' } },
+    { src: new URL(pastorMinistry.url, 'https://mountcalvary.lovable.app').href, caption: { PT: 'Bispo Eneas Francisco ministrando a Palavra', EN: 'Bishop Eneas Francisco ministering the Word' } },
+    { src: new URL(pastorPreaching.url, 'https://mountcalvary.lovable.app').href, caption: { PT: 'Bispo Eneas Francisco pregando na Monte Calvário', EN: 'Bishop Eneas Francisco preaching at Mount Calvary' } },
+  ],
 };
 
 export const magazine = { title: 'Legacy Ministry Magazine', url: '' };
